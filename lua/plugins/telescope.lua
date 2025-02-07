@@ -17,6 +17,20 @@ return {
                 builtin.grep_string({ search = vim.fn.input("Grep > ") })
             end, { desc = "telescope search string" })
             vim.keymap.set("n", "<leader>vh", builtin.help_tags, { desc = "telescope search for help tags" })
+
+            vim.keymap.set(
+                "n",
+                "<leader>gc",
+                ":Telescope git_commits<CR>",
+                { silent = true, desc = "Buscar git commits" }
+            )
+
+            vim.keymap.set(
+                "n",
+                "<leader>gr",
+                ":Telescope git_branches<CR>",
+                { silent = true, desc = "Buscar ramas de git" }
+            )
         end,
     },
     {
