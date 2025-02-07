@@ -23,6 +23,8 @@ vim.opt.smartindent = true
 
 vim.opt.wrap = false
 
+vim.opt.mouse = ''
+
 vim.opt.swapfile = false
 vim.opt.backup = false
 

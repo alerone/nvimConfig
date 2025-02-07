@@ -15,19 +15,17 @@ return {
                 end
 
                 local bufnr = vim.api.nvim_get_current_buf()
-                local opts = { buffer = bufnr, remap = false }
                 vim.keymap.set("n", "<leader>p", function()
                     vim.cmd.Git("push")
-                end, opts)
+                end, { buffer = bufnr, remap = false, desc = "git push"})
 
-                -- rebase always
-                vim.keymap.set("n", "<leader>P", function()
-                    vim.cmd.Git({ "pull", "--rebase" })
-                end, opts)
+                vim.keymap.set("n", "<leader>P", "<cmd> Git pull --rebase <CR>", { buffer = bufnr, remap = false, desc = "git pull --rebase"})
+
+                vim.keymap.set("n", "<leader>R", "<cmd> Git restore . <CR>", { buffer = bufnr, remap = false, desc = "git restore ."})
 
                 -- NOTE: It allows me to easily set the branch i am pushing and any tracking
                 -- needed if i did not set the branch up correctly
-                vim.keymap.set("n", "<leader>t", ":Git push -u origin ", opts)
+                vim.keymap.set("n", "<leader>t", ":Git push -u origin ", { buffer = bufnr, remap = false, desc = "git restore ."})
             end,
         })
 
