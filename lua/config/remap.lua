@@ -12,7 +12,6 @@ vim.keymap.set("n", "<C-k>", "<C-w><C-k>")
 vim.keymap.set("n", "<C-l>", "<C-w><C-l>")
 vim.keymap.set("n", "<leader>j", "<cmd>cnext<CR>")
 vim.keymap.set("n", "<leader>k", "<cmd>cprev<CR>")
-
-
-
+vim.keymap.set("v", "<leader>f", "y/<C-R>\"<CR>", {silent = true })
+vim.api.nvim_set_keymap("v", "<leader>r", "y:let @/ = '\\V<C-R>\"'<CR>cgn", { silent = true })
 

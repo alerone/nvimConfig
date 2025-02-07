@@ -10,9 +10,31 @@ return {
 				null_ls.builtins.formatting.stylua,
 				null_ls.builtins.formatting.black,
 				null_ls.builtins.formatting.isort,
-				null_ls.builtins.formatting.prettier,
+				null_ls.builtins.formatting.prettierd.with({
+					prefer_local = "node_modules/.bin",
+				}),
+				null_ls.builtins.formatting.clang_format,
+				null_ls.builtins.diagnostics.mypy,
 				require("none-ls.diagnostics.eslint_d"),
 			},
+		})
+
+		vim.api.nvim_create_autocmd("BufWritePre", {
+			pattern = { "*.js", "*.ts", "*.jsx", "*.tsx", "*.json", "*.html", "*.css" },
+			callback = function()
+				vim.lsp.buf.format()
+			end,
+		})
+		vim.api.nvim_create_autocmd("FileType", {
+			pattern = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
+			callback = function()
+				vim.lsp.buf.format({
+					filter = function(client)
+						print(client.name)
+						return client.name == "null-ls"
+					end,
+				})
+			end,
 		})
 
 		vim.keymap.set("n", "<leader>gf", vim.lsp.buf.format, {})
