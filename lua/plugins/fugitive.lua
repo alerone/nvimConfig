@@ -35,7 +35,7 @@ return {
 
         vim.keymap.set("n", "<leader>gb", ":Git blame<CR>", {desc = "Muestra el blame del archivo actual"})
         vim.keymap.set("n", "<leader>ga", ":Git add %<CR>", {desc = "Añade el archivo actual al staging area"})
-        vim.keymap.set("n", "<leader>gd", ":Gdiff<CR>", {desc = "Ver cambios del archivo actual"})
+        vim.keymap.set("n", "<leader>jd", ":Gdiff<CR>", {desc = "Ver cambios del archivo actual"})
         vim.keymap.set("n", "gu", "<cmd>diffget //2<CR>")
         vim.keymap.set("n", "gh", "<cmd>diffget //3<CR>")
     end,
