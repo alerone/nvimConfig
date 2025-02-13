@@ -8,7 +8,7 @@ return {
     config = function()
         require("mason").setup()
         require("mason-lspconfig").setup({
-            ensure_installed = { "lua_ls", "ts_ls", "gopls", "tailwindcss" },
+            ensure_installed = { "lua_ls", "ts_ls", "gopls", "tailwindcss", "clangd" },
         })
 
         local capabilities = require("cmp_nvim_lsp").default_capabilities()
@@ -28,6 +28,9 @@ return {
             filetypes = { "python" },
         })
         lspconfig.tailwindcss.setup({
+            capabilities = capabilities,
+        })
+        lspconfig.clangd.setup({
             capabilities = capabilities,
         })
 
