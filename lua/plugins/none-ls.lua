@@ -14,7 +14,6 @@ return {
 					prefer_local = "node_modules/.bin",
 				}),
 				null_ls.builtins.formatting.clang_format,
-				null_ls.builtins.diagnostics.mypy,
 				require("none-ls.diagnostics.eslint_d"),
 			},
 		})
