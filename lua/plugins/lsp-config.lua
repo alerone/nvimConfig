@@ -27,13 +27,16 @@ return {
 		lspconfig.pyright.setup({
 			capabilities = capabilities,
 			filetypes = { "python" },
-			settings = {
-				python = {
-					analysis = {
-						typeCheckingMode = "off",
-					},
-				},
-			},
+			before_init = function(_, config)
+				local path = {}
+				function path.join(...)
+					local args = { ... }
+					return table.concat(args, "/")
+				end
+
+				local default_venv_path = path.join(vim.env.HOME, "miniconda3", "envs", "SINPyhop", "python")
+				config.settings.python.pythonPath = default_venv_path
+			end,
 		})
 		lspconfig.tailwindcss.setup({
 			capabilities = capabilities,

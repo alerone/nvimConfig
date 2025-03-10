@@ -15,5 +15,5 @@ vim.keymap.set("n", "<leader>k", "<cmd>cprev<CR>", { desc = "Go to previous in q
 vim.keymap.set("v", "<leader>f", "y/<C-R>\"<CR>", {silent = true, desc = "Search for the selected text in file" } )
 vim.api.nvim_set_keymap("v", "<leader>r", "y:let @/ = '\\V<C-R>\"'<CR>cgn", { silent = true, desc = "Replace the selected text"})
 
-vim.keymap.set("v", "<leader>y", '"+y', {desc = "Copy to clipboard"})
+vim.keymap.set({"n","v"}, "<leader>y", [["+y]], {desc = "Copy to clipboard"})
 vim.keymap.set("n", "<leader>v", '"+p', {desc = "Paste from clipboard"})
