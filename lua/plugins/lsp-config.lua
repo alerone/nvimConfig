@@ -45,7 +45,8 @@ return {
 			capabilities = capabilities,
 		})
 
-		lspconfig.ast_grep.setup({ capabilities = capabilities })
+		lspconfig.harper_ls.setup({ capabilities = capabilities })
+
 		vim.keymap.set("n", "<leader>gd", function()
 			vim.lsp.buf.definition()
 		end, { desc = "LSP go to definition" })
