@@ -9,11 +9,11 @@ vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Move up" } )
 vim.keymap.set("n", "n", "nzzzv", { desc = "Search next" } )
 vim.keymap.set("n", "N", "Nzzzv", { desc = "Search prev" } )
 
-vim.keymap.set("x", "<leader>p", "\"_dP")
+vim.keymap.set("x", "<leader>r", "\"_dP")
 
 vim.keymap.set("n", "Q", "<nop>")
 
-vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
+vim.keymap.set("n", "<leader>z", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
 
 vim.keymap.set("n", "<leader>zig", "<cmd>LspRestart<cr>", { desc = "Restart LSP server" } )
 vim.keymap.set("n", "<C-h>", "<C-w><C-h>", { desc = "move to left window" } )
