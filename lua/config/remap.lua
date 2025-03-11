@@ -11,7 +11,7 @@ vim.keymap.set("n", "N", "Nzzzv", { desc = "Search prev" } )
 
 vim.keymap.set("x", "<leader>p", "\"_dP")
 
-vim.keymap.set("n", "Q", "")
+vim.keymap.set("n", "Q", "<nop>")
 
 vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
 
