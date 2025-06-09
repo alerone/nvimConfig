@@ -1,6 +1,6 @@
 return {
     "harpoon",
-    dir = os.getenv("LOCALAPPDATA") .. "/nvim-data/lazy/harpoon",
+    dir = vim.fn.stdpath("data") .. "/lazy/harpoon",
     dependencies = { "nvim-lua/plenary.nvim" },
     config = function ()
         local harpoon = require("harpoon")

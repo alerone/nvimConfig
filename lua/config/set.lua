@@ -42,3 +42,10 @@ vim.opt.isfname:append("@-@")
 vim.opt.updatetime = 50
 vim.opt.colorcolumn = "100"
 
+vim.api.nvim_create_autocmd({"BufNewFile", "BufRead"}, {
+    pattern = { ".cu" },
+    callback = function() 
+        vim.bo.filetype = "cuda"
+    end,
+})
+
