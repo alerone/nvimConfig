@@ -19,6 +19,19 @@ vim.opt.softtabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.expandtab = true
 
+vim.opt.cursorline = true
+
+-- Define un grupo de autocomandos para aplicar los estilos
+local cursorLineGroup = vim.api.nvim_create_augroup('CursorLineSettings', { clear = true })
+
+vim.api.nvim_create_autocmd({ 'VimEnter', 'ColorScheme' }, {
+  group = cursorLineGroup,
+  pattern = '*',
+  callback = function()
+    vim.api.nvim_set_hl(0, 'CursorLine', { link = 'Normal' })
+  end,
+})
+
 vim.opt.smartindent = true
 
 vim.opt.wrap = false

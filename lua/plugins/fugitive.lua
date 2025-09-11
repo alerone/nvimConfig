@@ -45,7 +45,7 @@ return {
 				vim.keymap.set(
 					"n",
 					"<leader>a",
-					":Git add . <CR>",
+					":Git add -A <CR>",
 					{ buffer = bufnr, remap = false, desc = "git add todos los ficheros" }
 				)
 

@@ -17,7 +17,7 @@ return {
 					prefer_local = "node_modules/.bin",
 				}),
 				null_ls.builtins.formatting.clang_format,
-				require("none-ls.diagnostics.eslint_d"),
+				-- require("none-ls.diagnostics.eslint_d"),
 			},
 		})
 

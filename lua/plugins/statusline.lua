@@ -58,7 +58,7 @@ return {
 				lualine_x = {
 					{
 						function()
-							local clients = vim.lsp.get_active_clients({ bufnr = 0 }) -- Obtén los clientes activos para el buffer actual
+							local clients = vim.lsp.get_clients({ bufnr = 0 }) -- Obtén los clientes activos para el buffer actual
 							if next(clients) == nil then
 								return "No LSP"
 							end

@@ -9,7 +9,7 @@ return {
     config = function()
         require("mason").setup()
         require("mason-lspconfig").setup({
-            ensure_installed = { "lua_ls", "ts_ls", "gopls", "tailwindcss", "clangd" },
+            ensure_installed = { "lua_ls", "ts_ls", "gopls", "tailwindcss", "clangd", "pyright"},
         })
 
         local capabilities = require("cmp_nvim_lsp").default_capabilities()
@@ -34,8 +34,10 @@ return {
                     return table.concat(args, "\\")
                 end
 
-                local default_venv_path = path.join(vim.env.PYENVS, "ACG", "bin", "python")
-                print(default_venv_path)
+                if vim.env.PYENV_PATH == nil then
+                    error("La variable de entorno PYENV_PATH no está definida :(. Define una variable de entorno de nombre PYENVS donde se guarden los entornos de python")
+                end
+                local default_venv_path = path.join(vim.env.PYENV_PATH, "lockedin", "bin", "python")
                 config.settings.python.pythonPath = default_venv_path
             end,
         })
@@ -46,10 +48,6 @@ return {
             capabilities = capabilities,
             filetypes = {"c", "cpp"},
         })
-
-        -- lspconfig.harper_ls.setup({ capabilities = capabilities })
-
-        -- lspconfig.ltex_ls.setup({ capabilities = capabilities })
 
         vim.keymap.set("n", "<leader>gd", function()
             vim.lsp.buf.definition()
@@ -78,4 +76,9 @@ return {
             vim.lsp.buf.signature_help()
         end, { desc = "LSP show signature help (function/arguments)" })
     end,
+    opts = {
+        servers = {
+            tailwindcss = {}
+        }
+    }
 }
