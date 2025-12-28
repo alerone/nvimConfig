@@ -33,7 +33,6 @@ return {
             callback = function()
                 vim.lsp.buf.format({
                     filter = function(client)
-                        print(client.name)
                         return client.name == "null-ls"
                     end,
                 })
