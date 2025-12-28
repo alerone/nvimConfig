@@ -1,6 +1,6 @@
 return {
     "harpoon",
-    dir = vim.fn.stdpath("data") .. "/lazy/harpoon",
+    dir = vim.env.HOME .. "/.extras/harpoon",
     dependencies = { "nvim-lua/plenary.nvim" },
     config = function ()
         local harpoon = require("harpoon")

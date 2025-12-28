@@ -1,6 +1,7 @@
 return {
     {
         "nvim-treesitter/nvim-treesitter",
+        branch = "master",
         build = ":TSUpdate",
         config = function()
             local config = require("nvim-treesitter.configs")
@@ -13,6 +14,7 @@ return {
     },
     {
         "nvim-treesitter/nvim-treesitter-context",
+        dependencies = { "nvim-treesitter/nvim-treesitter" },
         lazy = false,
         config = function()
             vim.keymap.set("n", "[c", function()
