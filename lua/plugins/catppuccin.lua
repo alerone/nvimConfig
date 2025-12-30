@@ -1,16 +1,23 @@
+-- Ejemplo de cómo podrías organizar tus temas en un archivo 'lua/plugins/colorschemes.lua'
 return {
-    "catppuccin/nvim",
-    name = "catppuccin",
-    lazy = false,
-    priority = 1000,
-    config = function()
-        require("catppuccin").setup()
-        vim.cmd.colorscheme("catppuccin-mocha")
-        vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
-        vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
-    end,
+    -- Catppuccin
+    {
+        "catppuccin/nvim",
+        name = "catppuccin",
+        priority = 1000,
+        opts = {
+            flavour = "mocha",
+            transparent_background = true,
+            integrations = { cmp = true, gitsigns = true, nvimtree = true, treesitter = true, telescope = true, notify = true, mini = { enabled = true } },
+        },
+        config = function(_, opts)
+            require("catppuccin").setup(opts)
+            vim.cmd.colorscheme "catppuccin"
+            vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
+            vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
+        end,
+    },
 }
-
 -- return {
 --     "bluz71/vim-nightfly-colors",
 --     name = "nightfly",

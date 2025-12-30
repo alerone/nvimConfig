@@ -79,7 +79,7 @@ return {
 			{ desc = "Crear una nueva rama de git y moverse a dicha rama" }
 		)
 		vim.keymap.set("n", "<leader>ga", ":Git add %<CR>", { desc = "Añade el archivo actual al staging area" })
-		vim.keymap.set("n", "<leader>jd", ":Gdiff<CR>", { desc = "Ver cambios del archivo actual" })
+		vim.keymap.set("n", "<leader>jd", ":Gdiff<CR>", { silent = true, desc = "Ver cambios del archivo actual" })
 		vim.keymap.set("n", "gf", "<cmd>diffget //2<CR>")
 		vim.keymap.set("n", "gj", "<cmd>diffget //3<CR>")
 	end,
