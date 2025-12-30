@@ -29,23 +29,6 @@ return {
                     require("lspconfig").pyright.setup({
                         capabilities = capabilities,
                         filetypes = { "python" },
-                        before_init = function(_, config)
-                            local path = {}
-                            function path.join(...)
-                                local args = { ... }
-                                -- Using package.config:sub(1,1) is more portable than "\\"
-                                local sep = package.config:sub(1,1)
-                                return table.concat(args, sep)
-                            end
-
-                            if vim.env.PYENV_PATH == nil then
-                                -- Warning instead of error to prevent Neovim from crashing on startup
-                                vim.notify("PYENV_PATH not defined!", vim.log.levels.WARN)
-                                return
-                            end
-                            local default_venv_path = path.join(vim.env.PYENV_PATH, "lockedin", "bin", "python")
-                            config.settings.python.pythonPath = default_venv_path
-                        end,
                     })
                 end,
 
