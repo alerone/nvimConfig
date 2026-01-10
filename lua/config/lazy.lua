@@ -18,3 +18,5 @@ require("lazy").setup({
 	spec = "plugins",
 	change_detection = { notify = false },
 })
+
+vim.keymap.set("n", "<leader>lp", "<cmd>Lazy profile<cr>", { desc = "Lazy startup profile" })
