@@ -32,3 +32,6 @@ vim.keymap.set("n", "<leader>cp", function()
   local filepath = vim.fn.expand("%:p:h")
   vim.fn.setreg("+", filepath)
 end, { silent = true, desc = "Copiar la ruta del archivo actual al portapapeles" })
+
+vim.keymap.set({"n", "i"}, "<C-f>", "<cmd>silent !tmux neww tmux-sessionizer<CR>")
+vim.keymap.set("n", "<M-h>", "<cmd>silent !tmux neww tmux-sessionizer -s 0<CR>")
