@@ -8,37 +8,15 @@ return {
         lazy = false,
         opts = {
             flavour = "mocha",
-            transparent_background = true,
-            integrations = { cmp = true, gitsigns = true, nvimtree = true, treesitter = true, telescope = true, notify = true, mini = { enabled = true } },
+            integrations = { cmp = true, gitsigns = true, neotree=true, nvimtree = true, treesitter = true, telescope = true, notify = true, mini = { enabled = true } },
         },
         config = function(_, opts)
             require("catppuccin").setup(opts)
             vim.cmd.colorscheme "catppuccin"
+
+            -- Solo hacemos transparentes los fondos del editor de código
             vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
-            vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
+            vim.api.nvim_set_hl(0, "NormalNC", { bg = "none" }) -- NC = Ventana no enfocada
         end,
     },
 }
--- return {
---     "bluz71/vim-nightfly-colors",
---     name = "nightfly",
---     lazy = false,
---     priority = 1000,
---     config = function ()
---         vim.cmd.colorscheme("nightfly")
---         vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
---         vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
---     end,
--- }
-
--- return {
---     "folke/tokyonight.nvim",
---     name = "tokyonight",
---     lazy = false,
---     priority = 1000,
---     config = function()
---         vim.cmd.colorscheme("tokyonight-moon")
---         vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
---         vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
---     end,
--- }
