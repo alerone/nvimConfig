@@ -1,0 +1,3310 @@
+--- Project Directories ---
+.
+├── after
+│   └── ftplugin
+│       ├── gdscript.lua
+│       └── java.lua
+├── desktop.ini
+├── init.lua
+├── installation
+│   ├── estructura.sql
+│   ├── get-nvim-config.sh
+│   ├── git-login.sh
+│   ├── install-dependencies.sh
+│   ├── install-fzf.sh
+│   ├── install-nvim-from-tarball.sh
+│   └── wezterm-install.sh
+├── lazy-lock.json
+├── lua
+│   ├── config
+│   │   ├── init.lua
+│   │   ├── lazy.lua
+│   │   ├── remap.lua
+│   │   └── set.lua
+│   ├── jdtls
+│   │   └── jdtls_setup.lua
+│   └── plugins
+│       ├── alpha.lua
+│       ├── colorscheme.lua
+│       ├── completions.lua
+│       ├── cursoranimation.lua
+│       ├── fugitive.lua
+│       ├── gitsigns.lua
+│       ├── godot.lua
+│       ├── harpoon.lua
+│       ├── java.lua
+│       ├── lsp-config.lua
+│       ├── markdown-preview.lua
+│       ├── mason.lua
+│       ├── neo-tree.lua
+│       ├── none-ls.lua
+│       ├── nvim-colorizer.lua
+│       ├── refactor.lua
+│       ├── statusline.lua
+│       ├── surround.lua
+│       ├── telescope.lua
+│       ├── treesitter.lua
+│       ├── trouble.lua
+│       ├── undotree.lua
+│       ├── vimbegood.lua
+│       └── which-key.lua
+├── prueba
+└── terminal
+    ├── fondo_zelda.jpg
+    ├── ganondorf.png
+    ├── japomajora.png
+    ├── kyogre.png
+    ├── majorasmask.jpg
+    ├── megarayquaza1920x1200.jpg
+    ├── ocarina.png
+    ├── ohmyposh
+    ├── rayquaza.png
+    ├── shiny-rayquaza-hoi1xs1zcv40xrd5.jpg
+    ├── termConf.json
+    ├── triforce_lowkey.png
+    ├── triforceblu.png
+    ├── wp2849478-pokemon-wallpaper-shiny-rayquaza.jpg
+    ├── zekrom-blue.png
+    ├── zekrom.png
+    ├── zelda-ninja.jpg
+    ├── zeldaall.png
+    └── zeldaallnormal.jpg
+
+--- Project Files ---
+--- after/ftplugin/gdscript.lua ---
+local port = 6005
+local cmd = vim.lsp.rpc.connect('127.0.0.1', port)
+
+vim.lsp.start({
+  name = 'Godot',
+  cmd = cmd,
+  root_dir = vim.fs.dirname(vim.fs.find({ 'project.godot', '.git' }, { upward = true })[1]),
+})
+
+--- after/ftplugin/java.lua ---
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "java",
+    callback = function(args)
+        require'jdtls.jdtls_setup'.setup()
+    end
+})
+
+local ok, jdtls = pcall(require, "jdtls")
+if not ok then return end
+
+vim.keymap.set("n", "<leader>jo", jdtls.organize_imports, { buffer = true, desc = "Java organize imports" })
+vim.keymap.set("n", "<leader>jv", jdtls.extract_variable, { buffer = true, desc = "Java extract variable" })
+vim.keymap.set("v", "<leader>jv", function() jdtls.extract_variable(true) end, { buffer = true, desc = "Java extract variable" })
+vim.keymap.set("n", "<leader>jc", jdtls.extract_constant, { buffer = true, desc = "Java extract constant" })
+vim.keymap.set("v", "<leader>jc", function() jdtls.extract_constant(true) end, { buffer = true, desc = "Java extract constant" })
+vim.keymap.set("v", "<leader>jm", function() jdtls.extract_method(true) end, { buffer = true, desc = "Java extract method" })
+
+vim.keymap.set("n", "<leader>jt", jdtls.test_class, { buffer = true, desc = "Java test class" })
+vim.keymap.set("n", "<leader>jn", jdtls.test_nearest_method, { buffer = true, desc = "Java test nearest method" })
+
+
+--- desktop.ini ---
+[.ShellClassInfo]
+IconResource=C:\Users\lopez\Icons\codingbrowser_102152.ico,0
+[ViewState]
+Mode=
+Vid=
+FolderType=Generic
+
+--- init.lua ---
+require("config")
+
+--- installation/estructura.sql ---
+--
+-- PostgreSQL database dump
+--
+
+\restrict bdNtcHbaSVLyQMHA4teWzphtcaPZ3cm66kByttEyL7s37hOIPcmwXNz01bqELrA
+
+-- Dumped from database version 13.22 (Debian 13.22-1.pgdg13+1)
+-- Dumped by pg_dump version 18.1 bnna.net+pgvector +icu,llvm-19,lz4,openssl-3,readline,zlib,zstd -tzdata
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+--
+-- Name: gov_schema; Type: SCHEMA; Schema: -; Owner: postgres
+--
+
+CREATE SCHEMA gov_schema;
+
+
+ALTER SCHEMA gov_schema OWNER TO postgres;
+
+SET default_tablespace = '';
+
+SET default_table_access_method = heap;
+
+--
+-- Name: acceptance_criteria; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.acceptance_criteria (
+    id integer NOT NULL,
+    name character varying(255) NOT NULL,
+    available_parameters json NOT NULL
+);
+
+
+ALTER TABLE gov_schema.acceptance_criteria OWNER TO postgres;
+
+--
+-- Name: access_rights; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.access_rights (
+    id integer NOT NULL,
+    label character varying,
+    description character varying,
+    resource character varying,
+    origin character varying(20) DEFAULT 'LOCAL'::character varying NOT NULL,
+    external_system_id uuid,
+    publishable_to_federation boolean DEFAULT false NOT NULL
+);
+
+
+ALTER TABLE gov_schema.access_rights OWNER TO postgres;
+
+--
+-- Name: access_rights_seq; Type: SEQUENCE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE SEQUENCE gov_schema.access_rights_seq
+    START WITH 4
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE gov_schema.access_rights_seq OWNER TO postgres;
+
+--
+-- Name: agent_group_members; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.agent_group_members (
+    "group" uuid NOT NULL,
+    agent uuid NOT NULL
+);
+
+
+ALTER TABLE gov_schema.agent_group_members OWNER TO postgres;
+
+--
+-- Name: agents; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.agents (
+    id uuid NOT NULL,
+    type character varying,
+    name character varying,
+    homepage character varying,
+    email character varying
+);
+
+
+ALTER TABLE gov_schema.agents OWNER TO postgres;
+
+--
+-- Name: catalogs; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.catalogs (
+    id uuid NOT NULL,
+    homepage character varying,
+    "default" boolean
+);
+
+
+ALTER TABLE gov_schema.catalogs OWNER TO postgres;
+
+--
+-- Name: categories; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.categories (
+    title character varying NOT NULL,
+    description character varying,
+    parent character varying,
+    origin character varying(20) DEFAULT 'LOCAL'::character varying NOT NULL,
+    external_system_id uuid
+);
+
+
+ALTER TABLE gov_schema.categories OWNER TO postgres;
+
+--
+-- Name: categories_glossaries; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.categories_glossaries (
+    category character varying NOT NULL,
+    glossary_id uuid NOT NULL
+);
+
+
+ALTER TABLE gov_schema.categories_glossaries OWNER TO postgres;
+
+--
+-- Name: categories_resources; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.categories_resources (
+    category character varying NOT NULL,
+    resource_id uuid NOT NULL
+);
+
+
+ALTER TABLE gov_schema.categories_resources OWNER TO postgres;
+
+--
+-- Name: columns; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.columns (
+    id uuid NOT NULL,
+    data_type character varying,
+    "position" integer,
+    num_records integer,
+    is_private boolean,
+    structured_distribution uuid
+);
+
+
+ALTER TABLE gov_schema.columns OWNER TO postgres;
+
+--
+-- Name: conditions; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.conditions (
+    id uuid NOT NULL,
+    rule_id uuid NOT NULL,
+    validation_kind_id integer NOT NULL,
+    validation_params json NOT NULL,
+    acceptance_criteria_id integer NOT NULL,
+    acceptance_criteria_params json NOT NULL,
+    created_date timestamp without time zone NOT NULL,
+    created_by character varying(255) NOT NULL,
+    modified_date timestamp without time zone NOT NULL,
+    modified_by character varying(255) NOT NULL
+);
+
+
+ALTER TABLE gov_schema.conditions OWNER TO postgres;
+
+--
+-- Name: data_kinds; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.data_kinds (
+    id integer NOT NULL,
+    name character varying(255) NOT NULL
+);
+
+
+ALTER TABLE gov_schema.data_kinds OWNER TO postgres;
+
+--
+-- Name: data_kinds_validation_kinds; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.data_kinds_validation_kinds (
+    validation_kind_id integer NOT NULL,
+    data_kind_id integer NOT NULL
+);
+
+
+ALTER TABLE gov_schema.data_kinds_validation_kinds OWNER TO postgres;
+
+--
+-- Name: data_types; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.data_types (
+    id integer NOT NULL,
+    name character varying(255) NOT NULL,
+    data_kind_id integer NOT NULL
+);
+
+
+ALTER TABLE gov_schema.data_types OWNER TO postgres;
+
+--
+-- Name: databasechangelog; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.databasechangelog (
+    id character varying(255) NOT NULL,
+    author character varying(255) NOT NULL,
+    filename character varying(255) NOT NULL,
+    dateexecuted timestamp without time zone NOT NULL,
+    orderexecuted integer NOT NULL,
+    exectype character varying(10) NOT NULL,
+    md5sum character varying(35),
+    description character varying(255),
+    comments character varying(255),
+    tag character varying(255),
+    liquibase character varying(20),
+    contexts character varying(255),
+    labels character varying(255),
+    deployment_id character varying(10)
+);
+
+
+ALTER TABLE gov_schema.databasechangelog OWNER TO postgres;
+
+--
+-- Name: databasechangeloglock; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.databasechangeloglock (
+    id integer NOT NULL,
+    locked boolean NOT NULL,
+    lockgranted timestamp without time zone,
+    lockedby character varying(255)
+);
+
+
+ALTER TABLE gov_schema.databasechangeloglock OWNER TO postgres;
+
+--
+-- Name: databases; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.databases (
+    id uuid NOT NULL,
+    database_type character varying,
+    host character varying,
+    port integer
+);
+
+
+ALTER TABLE gov_schema.databases OWNER TO postgres;
+
+--
+-- Name: dataset; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.dataset (
+    dataset_id uuid NOT NULL,
+    icon character varying(255) NOT NULL
+);
+
+
+ALTER TABLE gov_schema.dataset OWNER TO postgres;
+
+--
+-- Name: datasets; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.datasets (
+    id uuid NOT NULL,
+    icon character varying
+);
+
+
+ALTER TABLE gov_schema.datasets OWNER TO postgres;
+
+--
+-- Name: distributions; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.distributions (
+    id uuid NOT NULL,
+    download_url character varying,
+    access_url character varying,
+    media_type integer,
+    format integer,
+    conforms_to character varying,
+    checksum_value character varying,
+    checksum_algorithm character varying,
+    compress_format integer,
+    package_format integer,
+    dataset uuid,
+    type character varying,
+    record_title character varying,
+    record_description character varying,
+    record_issued timestamp without time zone DEFAULT now() NOT NULL,
+    record_modified timestamp without time zone,
+    byte_size bigint,
+    record_summary character varying,
+    record_modifier uuid,
+    record_modifier_name character varying,
+    record_modifier_email character varying,
+    record_modifier_type character varying,
+    owner_email character varying,
+    owner_type character varying,
+    upload_id uuid,
+    upload_type character varying
+);
+
+
+ALTER TABLE gov_schema.distributions OWNER TO postgres;
+
+--
+-- Name: experiment_processes; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.experiment_processes (
+    id uuid NOT NULL,
+    experiment_id character varying
+);
+
+
+ALTER TABLE gov_schema.experiment_processes OWNER TO postgres;
+
+--
+-- Name: external_systems; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.external_systems (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    name character varying(255) NOT NULL,
+    external_uri character varying(1000),
+    external_identifier character varying(255),
+    status character varying(20) DEFAULT 'ACTIVE'::character varying NOT NULL,
+    description text,
+    last_sync_at timestamp without time zone,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+
+
+ALTER TABLE gov_schema.external_systems OWNER TO postgres;
+
+--
+-- Name: format; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.format (
+    code character varying(20) NOT NULL,
+    image bytea NOT NULL
+);
+
+
+ALTER TABLE gov_schema.format OWNER TO postgres;
+
+--
+-- Name: format_seq; Type: SEQUENCE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE SEQUENCE gov_schema.format_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE gov_schema.format_seq OWNER TO postgres;
+
+--
+-- Name: formats; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.formats (
+    id integer NOT NULL,
+    label character varying,
+    resource character varying
+);
+
+
+ALTER TABLE gov_schema.formats OWNER TO postgres;
+
+--
+-- Name: glossaries; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.glossaries (
+    id uuid NOT NULL,
+    title character varying,
+    short_description character varying,
+    long_description character varying,
+    language character varying,
+    owner uuid,
+    publisher uuid,
+    created timestamp without time zone DEFAULT now() NOT NULL,
+    modifier uuid,
+    modified timestamp without time zone,
+    access_rights integer,
+    owner_name character varying,
+    publisher_name character varying,
+    publisher_email character varying,
+    publisher_type character varying,
+    modifier_name character varying,
+    modifier_email character varying,
+    modifier_type character varying,
+    owner_email character varying,
+    owner_type character varying,
+    deleted boolean,
+    origin character varying(20) DEFAULT 'LOCAL'::character varying NOT NULL,
+    external_system_id uuid
+);
+
+
+ALTER TABLE gov_schema.glossaries OWNER TO postgres;
+
+--
+-- Name: governed_resources; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.governed_resources (
+    id uuid NOT NULL,
+    title character varying,
+    description character varying,
+    language character varying,
+    creator uuid,
+    created timestamp without time zone,
+    modified timestamp without time zone,
+    publisher uuid,
+    owner uuid,
+    issued timestamp without time zone,
+    license integer,
+    rights integer,
+    access_rights integer,
+    type character varying,
+    quality_samples integer,
+    owner_name character varying,
+    publisher_name character varying,
+    publisher_email character varying,
+    publisher_type character varying,
+    owner_email character varying,
+    owner_type character varying,
+    deleted boolean,
+    score numeric(5,2)
+);
+
+
+ALTER TABLE gov_schema.governed_resources OWNER TO postgres;
+
+--
+-- Name: language; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.language (
+    code character varying(20) NOT NULL
+);
+
+
+ALTER TABLE gov_schema.language OWNER TO postgres;
+
+--
+-- Name: languages; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.languages (
+    id character varying NOT NULL,
+    name character varying
+);
+
+
+ALTER TABLE gov_schema.languages OWNER TO postgres;
+
+--
+-- Name: license_seq; Type: SEQUENCE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE SEQUENCE gov_schema.license_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE gov_schema.license_seq OWNER TO postgres;
+
+--
+-- Name: licenses; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.licenses (
+    id integer NOT NULL,
+    label character varying,
+    description character varying,
+    resource character varying
+);
+
+
+ALTER TABLE gov_schema.licenses OWNER TO postgres;
+
+--
+-- Name: media_type_seq; Type: SEQUENCE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE SEQUENCE gov_schema.media_type_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE gov_schema.media_type_seq OWNER TO postgres;
+
+--
+-- Name: media_types; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.media_types (
+    id integer NOT NULL,
+    name character varying
+);
+
+
+ALTER TABLE gov_schema.media_types OWNER TO postgres;
+
+--
+-- Name: metrics; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.metrics (
+    id uuid NOT NULL,
+    name character varying(255) NOT NULL,
+    created_date timestamp without time zone NOT NULL,
+    created_by character varying(255) NOT NULL,
+    modified_date timestamp without time zone NOT NULL,
+    modified_by character varying(255) NOT NULL
+);
+
+
+ALTER TABLE gov_schema.metrics OWNER TO postgres;
+
+--
+-- Name: parameter; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.parameter (
+    parameter_id integer NOT NULL,
+    parameter_name character varying(25) NOT NULL,
+    parameter_desc character varying(250),
+    parameter_value character varying(25) NOT NULL,
+    parameter_type character varying(25),
+    created_date timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    created_by character varying(255) DEFAULT 'defaultCreated'::character varying NOT NULL,
+    modified_date timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    modified_by character varying(255) DEFAULT 'defaultModified'::character varying NOT NULL,
+    parameter_editable boolean,
+    parameter_visible boolean
+);
+
+
+ALTER TABLE gov_schema.parameter OWNER TO postgres;
+
+--
+-- Name: parameter_i18n; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.parameter_i18n (
+    parameter_id integer NOT NULL,
+    parameter_lang character varying(50) NOT NULL,
+    parameter_text character varying(250),
+    created_date timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    created_by character varying(255) DEFAULT 'defaultCreator'::character varying NOT NULL,
+    modified_date timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    modified_by character varying(255) DEFAULT 'defaultModified'::character varying NOT NULL
+);
+
+
+ALTER TABLE gov_schema.parameter_i18n OWNER TO postgres;
+
+--
+-- Name: parameter_parameter_id_seq; Type: SEQUENCE; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE gov_schema.parameter ALTER COLUMN parameter_id ADD GENERATED ALWAYS AS IDENTITY (
+    SEQUENCE NAME gov_schema.parameter_parameter_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+
+--
+-- Name: process_inputs; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.process_inputs (
+    process_id uuid NOT NULL,
+    resource_id uuid NOT NULL
+);
+
+
+ALTER TABLE gov_schema.process_inputs OWNER TO postgres;
+
+--
+-- Name: process_outputs; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.process_outputs (
+    process_id uuid NOT NULL,
+    resource_id uuid NOT NULL
+);
+
+
+ALTER TABLE gov_schema.process_outputs OWNER TO postgres;
+
+--
+-- Name: processes; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.processes (
+    id uuid NOT NULL,
+    title character varying,
+    owner uuid,
+    owner_name character varying,
+    owner_type character varying,
+    create_time timestamp without time zone,
+    publisher uuid,
+    publisher_name character varying,
+    publisher_type character varying,
+    publisher_email character varying,
+    type character varying
+);
+
+
+ALTER TABLE gov_schema.processes OWNER TO postgres;
+
+--
+-- Name: quality_measurements; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.quality_measurements (
+    title character varying,
+    value character varying,
+    generated_at timestamp without time zone,
+    was_generated_by uuid,
+    resource uuid NOT NULL,
+    metric character varying NOT NULL
+);
+
+
+ALTER TABLE gov_schema.quality_measurements OWNER TO postgres;
+
+--
+-- Name: resources; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.resources (
+    id uuid NOT NULL,
+    identifier character varying,
+    type character varying,
+    catalog uuid,
+    record_title character varying,
+    record_description character varying,
+    record_issued timestamp without time zone DEFAULT now() NOT NULL,
+    record_modified timestamp without time zone,
+    record_summary character varying,
+    record_modifier uuid,
+    record_modifier_name character varying,
+    record_modifier_email character varying,
+    record_modifier_type character varying
+);
+
+
+ALTER TABLE gov_schema.resources OWNER TO postgres;
+
+--
+-- Name: rights; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.rights (
+    id integer NOT NULL,
+    label character varying,
+    description character varying,
+    resource character varying
+);
+
+
+ALTER TABLE gov_schema.rights OWNER TO postgres;
+
+--
+-- Name: rights_seq; Type: SEQUENCE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE SEQUENCE gov_schema.rights_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE gov_schema.rights_seq OWNER TO postgres;
+
+--
+-- Name: rules; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.rules (
+    id uuid NOT NULL,
+    metric_id uuid NOT NULL,
+    resource_id uuid NOT NULL,
+    logical_operator character varying(255),
+    created_date timestamp without time zone NOT NULL,
+    created_by character varying(255) NOT NULL,
+    modified_date timestamp without time zone NOT NULL,
+    modified_by character varying(255) NOT NULL,
+    execution_status character varying(255) DEFAULT 'PENDING'::character varying NOT NULL,
+    owner character varying(255) DEFAULT ''::character varying NOT NULL,
+    result boolean
+);
+
+
+ALTER TABLE gov_schema.rules OWNER TO postgres;
+
+--
+-- Name: structured_distributions; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.structured_distributions (
+    id uuid NOT NULL,
+    type character varying,
+    field_delimiter character varying,
+    decimal_delimiter character varying,
+    orient_id integer
+);
+
+
+ALTER TABLE gov_schema.structured_distributions OWNER TO postgres;
+
+--
+-- Name: tables; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.tables (
+    id uuid NOT NULL,
+    schema character varying,
+    encoding character varying,
+    database uuid
+);
+
+
+ALTER TABLE gov_schema.tables OWNER TO postgres;
+
+--
+-- Name: term_assignations; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.term_assignations (
+    term_id uuid NOT NULL,
+    resource_id uuid NOT NULL
+);
+
+
+ALTER TABLE gov_schema.term_assignations OWNER TO postgres;
+
+--
+-- Name: term_relations; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.term_relations (
+    "from" uuid NOT NULL,
+    "to" uuid NOT NULL,
+    relation_type character varying NOT NULL
+);
+
+
+ALTER TABLE gov_schema.term_relations OWNER TO postgres;
+
+--
+-- Name: terms; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.terms (
+    id uuid NOT NULL,
+    title character varying,
+    short_description character varying,
+    long_description character varying,
+    language character varying,
+    example character varying,
+    owner uuid,
+    publisher uuid,
+    created timestamp without time zone,
+    modifier uuid,
+    modified timestamp without time zone,
+    glossary uuid,
+    owner_name character varying,
+    publisher_name character varying,
+    publisher_email character varying,
+    publisher_type character varying,
+    modifier_name character varying,
+    modifier_email character varying,
+    modifier_type character varying,
+    owner_email character varying,
+    owner_type character varying,
+    deleted boolean
+);
+
+
+ALTER TABLE gov_schema.terms OWNER TO postgres;
+
+--
+-- Name: validation_kinds; Type: TABLE; Schema: gov_schema; Owner: postgres
+--
+
+CREATE TABLE gov_schema.validation_kinds (
+    id integer NOT NULL,
+    name character varying(255) NOT NULL,
+    available_parameters json NOT NULL
+);
+
+
+ALTER TABLE gov_schema.validation_kinds OWNER TO postgres;
+
+--
+-- Name: acceptance_criteria acceptance_criteria_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.acceptance_criteria
+    ADD CONSTRAINT acceptance_criteria_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: access_rights access_rights_label_key; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.access_rights
+    ADD CONSTRAINT access_rights_label_key UNIQUE (label);
+
+
+--
+-- Name: access_rights access_rights_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.access_rights
+    ADD CONSTRAINT access_rights_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: access_rights access_rights_resource_key; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.access_rights
+    ADD CONSTRAINT access_rights_resource_key UNIQUE (resource);
+
+
+--
+-- Name: agent_group_members agent_group_members_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.agent_group_members
+    ADD CONSTRAINT agent_group_members_pkey PRIMARY KEY ("group", agent);
+
+
+--
+-- Name: agents agents_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.agents
+    ADD CONSTRAINT agents_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: catalogs catalogs_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.catalogs
+    ADD CONSTRAINT catalogs_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: categories_glossaries categories_glossaries_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.categories_glossaries
+    ADD CONSTRAINT categories_glossaries_pkey PRIMARY KEY (category, glossary_id);
+
+
+--
+-- Name: categories categories_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.categories
+    ADD CONSTRAINT categories_pkey PRIMARY KEY (title);
+
+
+--
+-- Name: categories_resources categories_resources_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.categories_resources
+    ADD CONSTRAINT categories_resources_pkey PRIMARY KEY (category, resource_id);
+
+
+--
+-- Name: columns columns_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.columns
+    ADD CONSTRAINT columns_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: conditions conditions_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.conditions
+    ADD CONSTRAINT conditions_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: data_kinds data_kinds_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.data_kinds
+    ADD CONSTRAINT data_kinds_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: data_kinds_validation_kinds data_kinds_validation_kinds_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.data_kinds_validation_kinds
+    ADD CONSTRAINT data_kinds_validation_kinds_pkey PRIMARY KEY (validation_kind_id, data_kind_id);
+
+
+--
+-- Name: data_types data_types_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.data_types
+    ADD CONSTRAINT data_types_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: databasechangeloglock databasechangeloglock_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.databasechangeloglock
+    ADD CONSTRAINT databasechangeloglock_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: databases databases_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.databases
+    ADD CONSTRAINT databases_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: dataset dataset_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.dataset
+    ADD CONSTRAINT dataset_pkey PRIMARY KEY (dataset_id);
+
+
+--
+-- Name: datasets datasets_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.datasets
+    ADD CONSTRAINT datasets_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: distributions distributions_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.distributions
+    ADD CONSTRAINT distributions_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: experiment_processes experiment_processes_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.experiment_processes
+    ADD CONSTRAINT experiment_processes_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: external_systems external_systems_name_key; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.external_systems
+    ADD CONSTRAINT external_systems_name_key UNIQUE (name);
+
+
+--
+-- Name: external_systems external_systems_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.external_systems
+    ADD CONSTRAINT external_systems_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: format format_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.format
+    ADD CONSTRAINT format_pkey PRIMARY KEY (code);
+
+
+--
+-- Name: formats formats_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.formats
+    ADD CONSTRAINT formats_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: glossaries glossaries_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.glossaries
+    ADD CONSTRAINT glossaries_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: governed_resources governed_resources_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.governed_resources
+    ADD CONSTRAINT governed_resources_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: language language_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.language
+    ADD CONSTRAINT language_pkey PRIMARY KEY (code);
+
+
+--
+-- Name: languages languages_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.languages
+    ADD CONSTRAINT languages_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: licenses licenses_label_key; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.licenses
+    ADD CONSTRAINT licenses_label_key UNIQUE (label);
+
+
+--
+-- Name: licenses licenses_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.licenses
+    ADD CONSTRAINT licenses_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: licenses licenses_resource_key; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.licenses
+    ADD CONSTRAINT licenses_resource_key UNIQUE (resource);
+
+
+--
+-- Name: media_types media_types_name_key; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.media_types
+    ADD CONSTRAINT media_types_name_key UNIQUE (name);
+
+
+--
+-- Name: media_types media_types_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.media_types
+    ADD CONSTRAINT media_types_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: metrics metrics_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.metrics
+    ADD CONSTRAINT metrics_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: parameter_i18n parameter_i18n_pk; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.parameter_i18n
+    ADD CONSTRAINT parameter_i18n_pk PRIMARY KEY (parameter_id, parameter_lang);
+
+
+--
+-- Name: parameter parameter_memo_unique; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.parameter
+    ADD CONSTRAINT parameter_memo_unique UNIQUE (parameter_name);
+
+
+--
+-- Name: parameter parameter_pk; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.parameter
+    ADD CONSTRAINT parameter_pk PRIMARY KEY (parameter_id);
+
+
+--
+-- Name: process_inputs process_inputs_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.process_inputs
+    ADD CONSTRAINT process_inputs_pkey PRIMARY KEY (process_id, resource_id);
+
+
+--
+-- Name: process_outputs process_outputs_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.process_outputs
+    ADD CONSTRAINT process_outputs_pkey PRIMARY KEY (process_id, resource_id);
+
+
+--
+-- Name: processes processes_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.processes
+    ADD CONSTRAINT processes_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: quality_measurements quality_measurements_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.quality_measurements
+    ADD CONSTRAINT quality_measurements_pkey PRIMARY KEY (resource, metric);
+
+
+--
+-- Name: resources resources_identifier_key; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.resources
+    ADD CONSTRAINT resources_identifier_key UNIQUE (identifier);
+
+
+--
+-- Name: resources resources_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.resources
+    ADD CONSTRAINT resources_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: rights rights_label_key; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.rights
+    ADD CONSTRAINT rights_label_key UNIQUE (label);
+
+
+--
+-- Name: rights rights_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.rights
+    ADD CONSTRAINT rights_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: rights rights_resource_key; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.rights
+    ADD CONSTRAINT rights_resource_key UNIQUE (resource);
+
+
+--
+-- Name: rules rules_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.rules
+    ADD CONSTRAINT rules_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: structured_distributions structured_distributions_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.structured_distributions
+    ADD CONSTRAINT structured_distributions_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: tables tables_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.tables
+    ADD CONSTRAINT tables_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: term_assignations term_assignations_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.term_assignations
+    ADD CONSTRAINT term_assignations_pkey PRIMARY KEY (term_id, resource_id);
+
+
+--
+-- Name: term_relations term_relations_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.term_relations
+    ADD CONSTRAINT term_relations_pkey PRIMARY KEY ("from", "to", relation_type);
+
+
+--
+-- Name: terms terms_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.terms
+    ADD CONSTRAINT terms_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: terms terms_title_glossary_key; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.terms
+    ADD CONSTRAINT terms_title_glossary_key UNIQUE (title, glossary);
+
+
+--
+-- Name: validation_kinds validation_kinds_pkey; Type: CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.validation_kinds
+    ADD CONSTRAINT validation_kinds_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: idx_access_rights_external_system_id; Type: INDEX; Schema: gov_schema; Owner: postgres
+--
+
+CREATE INDEX idx_access_rights_external_system_id ON gov_schema.access_rights USING btree (external_system_id) WHERE (external_system_id IS NOT NULL);
+
+
+--
+-- Name: idx_access_rights_origin; Type: INDEX; Schema: gov_schema; Owner: postgres
+--
+
+CREATE INDEX idx_access_rights_origin ON gov_schema.access_rights USING btree (origin);
+
+
+--
+-- Name: idx_categories_external_system_id; Type: INDEX; Schema: gov_schema; Owner: postgres
+--
+
+CREATE INDEX idx_categories_external_system_id ON gov_schema.categories USING btree (external_system_id) WHERE (external_system_id IS NOT NULL);
+
+
+--
+-- Name: idx_categories_origin; Type: INDEX; Schema: gov_schema; Owner: postgres
+--
+
+CREATE INDEX idx_categories_origin ON gov_schema.categories USING btree (origin);
+
+
+--
+-- Name: idx_external_systems_external_identifier; Type: INDEX; Schema: gov_schema; Owner: postgres
+--
+
+CREATE INDEX idx_external_systems_external_identifier ON gov_schema.external_systems USING btree (external_identifier) WHERE (external_identifier IS NOT NULL);
+
+
+--
+-- Name: idx_external_systems_name; Type: INDEX; Schema: gov_schema; Owner: postgres
+--
+
+CREATE INDEX idx_external_systems_name ON gov_schema.external_systems USING btree (name);
+
+
+--
+-- Name: idx_external_systems_status; Type: INDEX; Schema: gov_schema; Owner: postgres
+--
+
+CREATE INDEX idx_external_systems_status ON gov_schema.external_systems USING btree (status);
+
+
+--
+-- Name: idx_glossaries_external_system_id; Type: INDEX; Schema: gov_schema; Owner: postgres
+--
+
+CREATE INDEX idx_glossaries_external_system_id ON gov_schema.glossaries USING btree (external_system_id) WHERE (external_system_id IS NOT NULL);
+
+
+--
+-- Name: idx_glossaries_origin; Type: INDEX; Schema: gov_schema; Owner: postgres
+--
+
+CREATE INDEX idx_glossaries_origin ON gov_schema.glossaries USING btree (origin);
+
+
+--
+-- Name: agent_group_members agent_group_members_agent_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.agent_group_members
+    ADD CONSTRAINT agent_group_members_agent_fkey FOREIGN KEY (agent) REFERENCES gov_schema.agents(id);
+
+
+--
+-- Name: agent_group_members agent_group_members_group_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.agent_group_members
+    ADD CONSTRAINT agent_group_members_group_fkey FOREIGN KEY ("group") REFERENCES gov_schema.agents(id);
+
+
+--
+-- Name: catalogs catalogs_id_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.catalogs
+    ADD CONSTRAINT catalogs_id_fkey FOREIGN KEY (id) REFERENCES gov_schema.datasets(id) ON DELETE CASCADE;
+
+
+--
+-- Name: categories_glossaries categories_glossaries_category_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.categories_glossaries
+    ADD CONSTRAINT categories_glossaries_category_fkey FOREIGN KEY (category) REFERENCES gov_schema.categories(title);
+
+
+--
+-- Name: categories_glossaries categories_glossaries_glossary_id_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.categories_glossaries
+    ADD CONSTRAINT categories_glossaries_glossary_id_fkey FOREIGN KEY (glossary_id) REFERENCES gov_schema.glossaries(id);
+
+
+--
+-- Name: categories categories_parent_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.categories
+    ADD CONSTRAINT categories_parent_fkey FOREIGN KEY (parent) REFERENCES gov_schema.categories(title);
+
+
+--
+-- Name: categories_resources categories_resources_category_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.categories_resources
+    ADD CONSTRAINT categories_resources_category_fkey FOREIGN KEY (category) REFERENCES gov_schema.categories(title);
+
+
+--
+-- Name: categories_resources categories_resources_resource_id_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.categories_resources
+    ADD CONSTRAINT categories_resources_resource_id_fkey FOREIGN KEY (resource_id) REFERENCES gov_schema.governed_resources(id) ON DELETE CASCADE;
+
+
+--
+-- Name: columns columns_id_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.columns
+    ADD CONSTRAINT columns_id_fkey FOREIGN KEY (id) REFERENCES gov_schema.governed_resources(id) ON DELETE CASCADE;
+
+
+--
+-- Name: columns columns_structured_distribution_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.columns
+    ADD CONSTRAINT columns_structured_distribution_fkey FOREIGN KEY (structured_distribution) REFERENCES gov_schema.structured_distributions(id);
+
+
+--
+-- Name: conditions condition_to_acceptance_criteria; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.conditions
+    ADD CONSTRAINT condition_to_acceptance_criteria FOREIGN KEY (acceptance_criteria_id) REFERENCES gov_schema.acceptance_criteria(id);
+
+
+--
+-- Name: conditions condition_to_rule; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.conditions
+    ADD CONSTRAINT condition_to_rule FOREIGN KEY (rule_id) REFERENCES gov_schema.rules(id);
+
+
+--
+-- Name: conditions condition_to_validation_kind; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.conditions
+    ADD CONSTRAINT condition_to_validation_kind FOREIGN KEY (validation_kind_id) REFERENCES gov_schema.validation_kinds(id);
+
+
+--
+-- Name: data_kinds_validation_kinds data_kind_id_to_data_kind; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.data_kinds_validation_kinds
+    ADD CONSTRAINT data_kind_id_to_data_kind FOREIGN KEY (data_kind_id) REFERENCES gov_schema.data_kinds(id);
+
+
+--
+-- Name: data_types data_type_to_data_kind; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.data_types
+    ADD CONSTRAINT data_type_to_data_kind FOREIGN KEY (data_kind_id) REFERENCES gov_schema.data_kinds(id);
+
+
+--
+-- Name: databases databases_id_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.databases
+    ADD CONSTRAINT databases_id_fkey FOREIGN KEY (id) REFERENCES gov_schema.distributions(id) ON DELETE CASCADE;
+
+
+--
+-- Name: datasets datasets_id_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.datasets
+    ADD CONSTRAINT datasets_id_fkey FOREIGN KEY (id) REFERENCES gov_schema.resources(id) ON DELETE CASCADE;
+
+
+--
+-- Name: distributions distributions_compress_format_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.distributions
+    ADD CONSTRAINT distributions_compress_format_fkey FOREIGN KEY (compress_format) REFERENCES gov_schema.media_types(id);
+
+
+--
+-- Name: distributions distributions_dataset_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.distributions
+    ADD CONSTRAINT distributions_dataset_fkey FOREIGN KEY (dataset) REFERENCES gov_schema.datasets(id);
+
+
+--
+-- Name: distributions distributions_format_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.distributions
+    ADD CONSTRAINT distributions_format_fkey FOREIGN KEY (format) REFERENCES gov_schema.formats(id);
+
+
+--
+-- Name: distributions distributions_id_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.distributions
+    ADD CONSTRAINT distributions_id_fkey FOREIGN KEY (id) REFERENCES gov_schema.governed_resources(id) ON DELETE CASCADE;
+
+
+--
+-- Name: distributions distributions_media_type_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.distributions
+    ADD CONSTRAINT distributions_media_type_fkey FOREIGN KEY (media_type) REFERENCES gov_schema.media_types(id);
+
+
+--
+-- Name: distributions distributions_package_format_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.distributions
+    ADD CONSTRAINT distributions_package_format_fkey FOREIGN KEY (package_format) REFERENCES gov_schema.media_types(id);
+
+
+--
+-- Name: experiment_processes experiment_processes_id_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.experiment_processes
+    ADD CONSTRAINT experiment_processes_id_fkey FOREIGN KEY (id) REFERENCES gov_schema.processes(id) ON DELETE CASCADE;
+
+
+--
+-- Name: access_rights fk_access_rights_external_system; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.access_rights
+    ADD CONSTRAINT fk_access_rights_external_system FOREIGN KEY (external_system_id) REFERENCES gov_schema.external_systems(id);
+
+
+--
+-- Name: categories fk_categories_external_system; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.categories
+    ADD CONSTRAINT fk_categories_external_system FOREIGN KEY (external_system_id) REFERENCES gov_schema.external_systems(id);
+
+
+--
+-- Name: glossaries fk_glossaries_external_system; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.glossaries
+    ADD CONSTRAINT fk_glossaries_external_system FOREIGN KEY (external_system_id) REFERENCES gov_schema.external_systems(id);
+
+
+--
+-- Name: glossaries glossaries_access_rights_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.glossaries
+    ADD CONSTRAINT glossaries_access_rights_fkey FOREIGN KEY (access_rights) REFERENCES gov_schema.access_rights(id);
+
+
+--
+-- Name: glossaries glossaries_language_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.glossaries
+    ADD CONSTRAINT glossaries_language_fkey FOREIGN KEY (language) REFERENCES gov_schema.languages(id);
+
+
+--
+-- Name: governed_resources governed_resources_access_rights_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.governed_resources
+    ADD CONSTRAINT governed_resources_access_rights_fkey FOREIGN KEY (access_rights) REFERENCES gov_schema.access_rights(id);
+
+
+--
+-- Name: governed_resources governed_resources_creator_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.governed_resources
+    ADD CONSTRAINT governed_resources_creator_fkey FOREIGN KEY (creator) REFERENCES gov_schema.agents(id);
+
+
+--
+-- Name: governed_resources governed_resources_language_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.governed_resources
+    ADD CONSTRAINT governed_resources_language_fkey FOREIGN KEY (language) REFERENCES gov_schema.languages(id);
+
+
+--
+-- Name: governed_resources governed_resources_license_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.governed_resources
+    ADD CONSTRAINT governed_resources_license_fkey FOREIGN KEY (license) REFERENCES gov_schema.licenses(id);
+
+
+--
+-- Name: governed_resources governed_resources_rights_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.governed_resources
+    ADD CONSTRAINT governed_resources_rights_fkey FOREIGN KEY (rights) REFERENCES gov_schema.rights(id);
+
+
+--
+-- Name: parameter_i18n parameter_i18n_id_fk; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.parameter_i18n
+    ADD CONSTRAINT parameter_i18n_id_fk FOREIGN KEY (parameter_id) REFERENCES gov_schema.parameter(parameter_id);
+
+
+--
+-- Name: process_inputs process_inputs_process_id_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.process_inputs
+    ADD CONSTRAINT process_inputs_process_id_fkey FOREIGN KEY (process_id) REFERENCES gov_schema.processes(id) ON DELETE CASCADE;
+
+
+--
+-- Name: process_inputs process_inputs_resource_id_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.process_inputs
+    ADD CONSTRAINT process_inputs_resource_id_fkey FOREIGN KEY (resource_id) REFERENCES gov_schema.governed_resources(id) ON DELETE CASCADE;
+
+
+--
+-- Name: process_outputs process_outputs_process_id_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.process_outputs
+    ADD CONSTRAINT process_outputs_process_id_fkey FOREIGN KEY (process_id) REFERENCES gov_schema.processes(id) ON DELETE CASCADE;
+
+
+--
+-- Name: process_outputs process_outputs_resource_id_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.process_outputs
+    ADD CONSTRAINT process_outputs_resource_id_fkey FOREIGN KEY (resource_id) REFERENCES gov_schema.governed_resources(id) ON DELETE CASCADE;
+
+
+--
+-- Name: quality_measurements quality_measurements_resource_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.quality_measurements
+    ADD CONSTRAINT quality_measurements_resource_fkey FOREIGN KEY (resource) REFERENCES gov_schema.governed_resources(id) ON DELETE CASCADE;
+
+
+--
+-- Name: resources resources_catalog_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.resources
+    ADD CONSTRAINT resources_catalog_fkey FOREIGN KEY (catalog) REFERENCES gov_schema.catalogs(id);
+
+
+--
+-- Name: resources resources_id_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.resources
+    ADD CONSTRAINT resources_id_fkey FOREIGN KEY (id) REFERENCES gov_schema.governed_resources(id) ON DELETE CASCADE;
+
+
+--
+-- Name: rules rule_to_metric; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.rules
+    ADD CONSTRAINT rule_to_metric FOREIGN KEY (metric_id) REFERENCES gov_schema.metrics(id) ON DELETE CASCADE;
+
+
+--
+-- Name: rules rule_to_resource; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.rules
+    ADD CONSTRAINT rule_to_resource FOREIGN KEY (resource_id) REFERENCES gov_schema.governed_resources(id) ON DELETE CASCADE;
+
+
+--
+-- Name: structured_distributions structured_distributions_id_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.structured_distributions
+    ADD CONSTRAINT structured_distributions_id_fkey FOREIGN KEY (id) REFERENCES gov_schema.distributions(id) ON DELETE CASCADE;
+
+
+--
+-- Name: tables tables_database_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.tables
+    ADD CONSTRAINT tables_database_fkey FOREIGN KEY (database) REFERENCES gov_schema.databases(id);
+
+
+--
+-- Name: tables tables_id_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.tables
+    ADD CONSTRAINT tables_id_fkey FOREIGN KEY (id) REFERENCES gov_schema.structured_distributions(id) ON DELETE CASCADE;
+
+
+--
+-- Name: term_assignations term_assignations_resource_id_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.term_assignations
+    ADD CONSTRAINT term_assignations_resource_id_fkey FOREIGN KEY (resource_id) REFERENCES gov_schema.governed_resources(id) ON DELETE CASCADE;
+
+
+--
+-- Name: term_assignations term_assignations_term_id_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.term_assignations
+    ADD CONSTRAINT term_assignations_term_id_fkey FOREIGN KEY (term_id) REFERENCES gov_schema.terms(id);
+
+
+--
+-- Name: term_relations term_relations_from_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.term_relations
+    ADD CONSTRAINT term_relations_from_fkey FOREIGN KEY ("from") REFERENCES gov_schema.terms(id) ON DELETE CASCADE;
+
+
+--
+-- Name: term_relations term_relations_to_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.term_relations
+    ADD CONSTRAINT term_relations_to_fkey FOREIGN KEY ("to") REFERENCES gov_schema.terms(id) ON DELETE CASCADE;
+
+
+--
+-- Name: terms terms_glossary_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.terms
+    ADD CONSTRAINT terms_glossary_fkey FOREIGN KEY (glossary) REFERENCES gov_schema.glossaries(id);
+
+
+--
+-- Name: terms terms_language_fkey; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.terms
+    ADD CONSTRAINT terms_language_fkey FOREIGN KEY (language) REFERENCES gov_schema.languages(id);
+
+
+--
+-- Name: data_kinds_validation_kinds validation_kind_id_to_validation_kind; Type: FK CONSTRAINT; Schema: gov_schema; Owner: postgres
+--
+
+ALTER TABLE ONLY gov_schema.data_kinds_validation_kinds
+    ADD CONSTRAINT validation_kind_id_to_validation_kind FOREIGN KEY (validation_kind_id) REFERENCES gov_schema.validation_kinds(id);
+
+
+--
+-- PostgreSQL database dump complete
+--
+
+\unrestrict bdNtcHbaSVLyQMHA4teWzphtcaPZ3cm66kByttEyL7s37hOIPcmwXNz01bqELrA
+
+
+--- installation/get-nvim-config.sh ---
+mkdir 
+gh repo clone alerone/nvimConfig ~/.config/nvim
+sudo apt install dos2unix
+find ~/.config/nvim -type f ! \( -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.gif" \) -exec dos2unix {} \;
+
+
+
+--- installation/git-login.sh ---
+sudo apt install git
+mkdir -p ~/.config/nvim
+curl -sS https://webi.sh/gh | sh; source ~/.config/envman/PATH.env
+source ~/.config/envman/PATH.env
+gh auth login 
+
+
+--- installation/install-dependencies.sh ---
+#!/bin/bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh | bash
+nvm install node
+
+curl -sS https://webi.sh/golang | sh; \
+source ~/.config/envman/PATH.env
+
+## pyenv
+curl -sS https://webi.sh/pyenv | sh; \
+source ~/.config/envman/PATH.env
+
+## psql
+curl -sS https://webi.sh/psql | sh; \
+source ~/.config/envman/PATH.env
+
+## LSd
+curl -sS https://webi.sh/lsd | sh; \
+source ~/.config/envman/PATH.env
+
+## RipGrep
+curl -sS https://webi.sh/rg | sh; \
+source ~/.config/envman/PATH.env
+
+## Bat
+curl -sS https://webi.sh/bat | sh; \
+source ~/.config/envman/PATH.env
+
+--- installation/install-fzf.sh ---
+git clone --depth 1 https://github.com/junegunn/fzf.git ~/.fzf
+~/.fzf/install
+
+--- installation/install-nvim-from-tarball.sh ---
+mkdir ~/nvim
+tar xfv ~/Descargas/nvim-linux*
+mv ~/Descargas/nvim-linux*/* ~/nvim
+echo 'export PATH="$HOME/nvim/bin:$PATH"' >> ~/.bashrc
+echo 'alias vi=nvim' >> ~/.bashrc
+echo 'alias vim=nvim' >> ~/.bashrc
+
+--- installation/wezterm-install.sh ---
+#! /bin/bash
+curl -fsSL https://apt.fury.io/wez/gpg.key | sudo gpg --yes --dearmor -o /usr/share/keyrings/wezterm-fury.gpg
+echo 'deb [signed-by=/usr/share/keyrings/wezterm-fury.gpg] https://apt.fury.io/wez/ * *' | sudo tee /etc/apt/sources.list.d/wezterm.list
+sudo chmod 644 /usr/share/keyrings/wezterm-fury.gpg
+sudo apt update 
+sudo apt install wezterm
+
+--- lazy-lock.json ---
+{
+  "LuaSnip": { "branch": "master", "commit": "a62e1083a3cfe8b6b206e7d3d33a51091df25357" },
+  "alpha-nvim": { "branch": "main", "commit": "7563da4a861ee6b3ed674d0ee5c5c0bd19383a38" },
+  "catppuccin": { "branch": "main", "commit": "426dbebe06b5c69fd846ceb17b42e12f890aedf1" },
+  "cmp-nvim-lsp": { "branch": "main", "commit": "cbc7b02bb99fae35cb42f514762b89b5126651ef" },
+  "cmp_luasnip": { "branch": "master", "commit": "98d9cb5c2c38532bd9bdb481067b20fea8f32e90" },
+  "friendly-snippets": { "branch": "main", "commit": "6cd7280adead7f586db6fccbd15d2cac7e2188b9" },
+  "gitsigns.nvim": { "branch": "main", "commit": "8d82c240f190fc33723d48c308ccc1ed8baad69d" },
+  "lazy.nvim": { "branch": "main", "commit": "306a05526ada86a7b30af95c5cc81ffba93fef97" },
+  "lualine.nvim": { "branch": "master", "commit": "a905eeebc4e63fdc48b5135d3bf8aea5618fb21c" },
+  "markdown-preview.nvim": { "branch": "master", "commit": "a923f5fc5ba36a3b17e289dc35dc17f66d0548ee" },
+  "mason-lspconfig.nvim": { "branch": "main", "commit": "0a3b42c3e503df87aef6d6513e13148381495c3a" },
+  "mason.nvim": { "branch": "main", "commit": "b03fb0f20bc1d43daf558cda981a2be22e73ac42" },
+  "mini.icons": { "branch": "main", "commit": "bac6317300e205335df425296570d84322730067" },
+  "neo-tree.nvim": { "branch": "v3.x", "commit": "84c75e7a7e443586f60508d12fc50f90d9aee14e" },
+  "none-ls-extras.nvim": { "branch": "main", "commit": "70ec8815cdf186223af04cc5a15bc8bdface0ef0" },
+  "none-ls.nvim": { "branch": "main", "commit": "899e93f9f10251d7220b188eba1b837c0ba27927" },
+  "nui.nvim": { "branch": "main", "commit": "de740991c12411b663994b2860f1a4fd0937c130" },
+  "nvim-cmp": { "branch": "main", "commit": "a1d504892f2bc56c2e79b65c6faded2fd21f3eca" },
+  "nvim-colorizer.lua": { "branch": "master", "commit": "5cfe7fffbd01e17b3c1e14af85d5febdef88bd8c" },
+  "nvim-jdtls": { "branch": "master", "commit": "77ccaeb422f8c81b647605da5ddb4a7f725cda90" },
+  "nvim-lspconfig": { "branch": "master", "commit": "4b7fbaa239c5db6b36f424a4521ca9f1a401be33" },
+  "nvim-treesitter": { "branch": "master", "commit": "cf12346a3414fa1b06af75c79faebe7f76df080a" },
+  "nvim-treesitter-context": { "branch": "master", "commit": "b0c45cefe2c8f7b55fc46f34e563bc428ef99636" },
+  "nvim-web-devicons": { "branch": "master", "commit": "c72328a5494b4502947a022fe69c0c47e53b6aa6" },
+  "plenary.nvim": { "branch": "master", "commit": "74b06c6c75e4eeb3108ec01852001636d85a932b" },
+  "refactoring.nvim": { "branch": "master", "commit": "6784b54587e6d8a6b9ea199318512170ffb9e418" },
+  "smear-cursor.nvim": { "branch": "main", "commit": "9e9378d6ee34bb3782e0e8c63d9ec8ca618b479b" },
+  "tailwindcss-colorizer-cmp.nvim": { "branch": "main", "commit": "3d3cd95e4a4135c250faf83dd5ed61b8e5502b86" },
+  "telescope-ui-select.nvim": { "branch": "master", "commit": "6e51d7da30bd139a6950adf2a47fda6df9fa06d2" },
+  "telescope.nvim": { "branch": "master", "commit": "a0bbec21143c7bc5f8bb02e0005fa0b982edc026" },
+  "trouble.nvim": { "branch": "main", "commit": "bd67efe408d4816e25e8491cc5ad4088e708a69a" },
+  "undotree": { "branch": "master", "commit": "6fa6b57cda8459e1e4b2ca34df702f55242f4e4d" },
+  "vim-be-good": { "branch": "master", "commit": "0ae3de14eb8efc6effe7704b5e46495e91931cc5" },
+  "vim-fugitive": { "branch": "master", "commit": "3b753cf8c6a4dcde6edee8827d464ba9b8c4a6f0" },
+  "vim-godot": { "branch": "master", "commit": "2cecd0c83a7b3f012142a584d53a3a51be246c8e" },
+  "vim-minizinc": { "branch": "master", "commit": "83ac0d6b8ceab3417b43925a99894c0423e3c492" },
+  "vim-repeat": { "branch": "master", "commit": "65846025c15494983dafe5e3b46c8f88ab2e9635" },
+  "vim-surround": { "branch": "master", "commit": "3d188ed2113431cf8dac77be61b842acb64433d9" },
+  "which-key.nvim": { "branch": "main", "commit": "3aab2147e74890957785941f0c1ad87d0a44c15a" }
+}
+
+--- lua/config/init.lua ---
+require("config.set")
+require("config.remap")
+require("config.lazy")
+
+--- lua/config/lazy.lua ---
+local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
+if not (vim.uv or vim.loop).fs_stat(lazypath) then
+	local lazyrepo = "https://github.com/folke/lazy.nvim.git"
+	local out = vim.fn.system({ "git", "clone", "--filter=blob:none", "--branch=stable", lazyrepo, lazypath })
+	if vim.v.shell_error ~= 0 then
+		vim.api.nvim_echo({
+			{ "Failed to clone lazy.nvim:\n", "ErrorMsg" },
+			{ out, "WarningMsg" },
+			{ "\nPress any key to exit..." },
+		}, true, {})
+		vim.fn.getchar()
+		os.exit(1)
+	end
+end
+vim.opt.rtp:prepend(lazypath)
+
+require("lazy").setup({
+	spec = "plugins",
+	change_detection = { notify = false },
+})
+
+vim.keymap.set("n", "<leader>lp", "<cmd>Lazy profile<cr>", { desc = "Lazy startup profile" })
+
+--- lua/config/remap.lua ---
+vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down" } )
+vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move selection up" } )
+
+vim.keymap.set("n", "J", "mzJ`z", { desc = "join current line with next one and preserve cursor position" } )
+
+vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "Move down" } )
+vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Move up" } )
+
+vim.keymap.set("n", "n", "nzzzv", { desc = "Search next" } )
+vim.keymap.set("n", "N", "Nzzzv", { desc = "Search prev" } )
+
+vim.keymap.set("x", "<leader>p", "\"_dP")
+
+vim.keymap.set("n", "Q", "<nop>")
+
+vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
+
+vim.keymap.set("n", "<leader>zig", "<cmd>LspRestart<cr>", { desc = "Restart LSP server" } )
+vim.keymap.set("n", "<C-h>", "<C-w><C-h>", { desc = "move to left window" } )
+vim.keymap.set("n", "<C-j>", "<C-w><C-j>", { desc = "move to bottom window" } )
+vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "move to top window" } )
+vim.keymap.set("n", "<C-l>", "<C-w><C-l>", { desc = "move to right window" } )
+vim.keymap.set("n", "<leader>j", "<cmd>cnext<CR>", { desc = "Go to next in quickfix list" } )
+vim.keymap.set("n", "<leader>k", "<cmd>cprev<CR>", { desc = "Go to previous in quickfix list" } )
+vim.keymap.set("v", "<leader>f", "y/<C-R>\"<CR>", {silent = true, desc = "Search for the selected text in file" } )
+vim.api.nvim_set_keymap("v", "<leader>r", "y:let @/ = '\\V<C-R>\"'<CR>cgn", { silent = true, desc = "Replace the selected text"})
+
+vim.keymap.set({"n","v"}, "<leader>y", [["+y]], {desc = "Copy to clipboard"})
+vim.keymap.set("n", "<leader>v", '"+p', {desc = "Paste from clipboard"})
+
+vim.keymap.set("n", "<leader>cp", function()
+  local filepath = vim.fn.expand("%:p:h")
+  vim.fn.setreg("+", filepath)
+end, { silent = true, desc = "Copiar la ruta del archivo actual al portapapeles" })
+
+vim.keymap.set({"n", "i"}, "<C-f>", "<cmd>silent !tmux neww tmux-sessionizer<CR>")
+vim.keymap.set("n", "<M-h>", "<cmd>silent !tmux neww tmux-sessionizer -s 0<CR>")
+
+--- lua/config/set.lua ---
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+
+vim.api.nvim_create_autocmd("TextYankPost", {
+	desc = "Highlight when yanking (copying) text",
+	group = vim.api.nvim_create_augroup("highlight-yank", { clear = true }),
+	callback = function()
+		vim.highlight.on_yank()
+	end,
+})
+
+vim.opt.nu = true
+vim.opt.relativenumber = true
+
+vim.opt.cursorline = true
+
+-- Define un grupo de autocomandos para aplicar los estilos
+local cursorLineGroup = vim.api.nvim_create_augroup("CursorLineSettings", { clear = true })
+
+-- Aplica los cambios de resaltado cuando entres a un buffer o el esquema de colores cambie
+vim.api.nvim_create_autocmd({ "VimEnter", "ColorScheme" }, {
+	group = cursorLineGroup,
+	pattern = "*",
+	callback = function()
+		vim.api.nvim_set_hl(0, "CursorLine", { link = "Normal" })
+	end,
+})
+
+vim.opt.tabstop = 4
+vim.opt.softtabstop = 4
+vim.opt.shiftwidth = 4
+vim.opt.expandtab = true
+
+vim.opt.cursorline = true
+
+-- Define un grupo de autocomandos para aplicar los estilos
+local cursorLineGroup = vim.api.nvim_create_augroup('CursorLineSettings', { clear = true })
+
+vim.api.nvim_create_autocmd({ 'VimEnter', 'ColorScheme' }, {
+  group = cursorLineGroup,
+  pattern = '*',
+  callback = function()
+    vim.api.nvim_set_hl(0, 'CursorLine', { link = 'Normal' })
+  end,
+})
+
+vim.opt.smartindent = true
+
+vim.opt.wrap = false
+
+vim.opt.mouse = ""
+
+vim.opt.swapfile = false
+vim.opt.backup = false
+
+vim.opt.undofile = true
+
+vim.opt.hlsearch = false
+vim.opt.incsearch = true
+
+vim.opt.termguicolors = true
+
+vim.opt.scrolloff = 8
+vim.opt.signcolumn = "yes"
+vim.opt.isfname:append("@-@")
+
+vim.opt.updatetime = 50
+vim.opt.colorcolumn = "100"
+
+--- lua/jdtls/jdtls_setup.lua ---
+local M = {}
+
+function M.setup()
+  local jdtls = require("jdtls")
+  local jdtls_setup = require("jdtls.setup")
+
+  local root_markers = { ".git", "mvnw", "gradlew", "pom.xml", "build.gradle", "build.gradle.kts" }
+  local root_dir = jdtls_setup.find_root(root_markers)
+
+  if root_dir == nil then
+    return
+  end
+
+  local project_name = vim.fn.fnamemodify(root_dir, ":p:h:t")
+  local workspace_dir = vim.fn.stdpath("data") .. "/jdtls-workspace/" .. project_name
+
+  local launcher = vim.fn.glob(
+    vim.fn.stdpath("data") .. "/mason/packages/jdtls/plugins/org.eclipse.equinox.launcher_*.jar"
+  )
+
+  local bundles = {}
+
+  vim.list_extend(
+    bundles,
+    vim.split(vim.fn.glob(vim.fn.stdpath("data") .. "/java-debug/com.microsoft.java.debug.plugin-*.jar"), "\n")
+  )
+
+  local java_test_jars = vim.split(
+    vim.fn.glob(vim.fn.stdpath("data") .. "/java-test/server/*.jar"),
+    "\n"
+  )
+
+  local excluded = {
+    ["com.microsoft.java.test.runner-jar-with-dependencies.jar"] = true,
+    ["jacocoagent.jar"] = true,
+  }
+
+  for _, jar in ipairs(java_test_jars) do
+    local name = vim.fn.fnamemodify(jar, ":t")
+    if jar ~= "" and not excluded[name] then
+      table.insert(bundles, jar)
+    end
+  end
+
+  local config = {
+    cmd = {
+      "java",
+      "-Declipse.application=org.eclipse.jdt.ls.core.id1",
+      "-Dosgi.bundles.defaultStartLevel=4",
+      "-Declipse.product=org.eclipse.jdt.ls.core.product",
+      "-Dlog.protocol=true",
+      "-Dlog.level=WARN",
+      "-Xms1g",
+      "--add-modules=ALL-SYSTEM",
+      "--add-opens", "java.base/java.util=ALL-UNNAMED",
+      "--add-opens", "java.base/java.lang=ALL-UNNAMED",
+      "-jar", launcher,
+      "-configuration", vim.fn.stdpath("data") .. "/mason/packages/jdtls/config_linux",
+      "-data", workspace_dir,
+    },
+
+    root_dir = root_dir,
+
+    init_options = {
+      bundles = bundles,
+    },
+
+    settings = {
+      java = {
+        eclipse = { downloadSources = true },
+        configuration = {
+          updateBuildConfiguration = "interactive",
+        },
+        maven = {
+          downloadSources = true,
+        },
+        implementationsCodeLens = {
+          enabled = true,
+        },
+        referencesCodeLens = {
+          enabled = true,
+        },
+        inlayHints = {
+          parameterNames = {
+            enabled = "all",
+          },
+        },
+      },
+    },
+
+    capabilities = require("cmp_nvim_lsp").default_capabilities(),
+  }
+
+  jdtls.start_or_attach(config)
+
+  pcall(jdtls.setup_dap, { hotcodereplace = "auto" })
+end
+
+return M
+
+--- lua/plugins/alpha.lua ---
+return {
+  "goolord/alpha-nvim",
+  dependencies = {
+    "nvim-tree/nvim-web-devicons",
+  },
+
+  config = function()
+    local alpha = require("alpha")
+    local dashboard = require("alpha.themes.startify")
+
+    dashboard.section.header.val = {
+      [[                                                                       ]],
+      [[                                                                       ]],
+      [[                                                                       ]],
+      [[                                                                       ]],
+      [[                                                                     ]],
+      [[       ████ ██████           █████      ██                     ]],
+      [[      ███████████             █████                             ]],
+      [[      █████████ ███████████████████ ███   ███████████   ]],
+      [[     █████████  ███    █████████████ █████ ██████████████   ]],
+      [[    █████████ ██████████ █████████ █████ █████ ████ █████   ]],
+      [[  ███████████ ███    ███ █████████ █████ █████ ████ █████  ]],
+      [[ ██████  █████████████████████ ████ █████ █████ ████ ██████ ]],
+      [[                                                                       ]],
+      [[                                                                       ]],
+      [[                                                                       ]],
+    }
+
+    alpha.setup(dashboard.opts)
+  end,
+}
+
+
+--- lua/plugins/colorscheme.lua ---
+-- Ejemplo de cómo podrías organizar tus temas en un archivo 'lua/plugins/colorschemes.lua'
+return {
+    -- Catppuccin
+    {
+        "catppuccin/nvim",
+        name = "catppuccin",
+        priority = 1000,
+        lazy = false,
+        opts = {
+            flavour = "mocha",
+            transparent_background = true,
+            integrations = { cmp = true, gitsigns = true, nvimtree = true, treesitter = true, telescope = true, notify = true, mini = { enabled = true } },
+        },
+        config = function(_, opts)
+            require("catppuccin").setup(opts)
+            vim.cmd.colorscheme "catppuccin"
+            vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
+            vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
+        end,
+    },
+}
+-- return {
+--     "bluz71/vim-nightfly-colors",
+--     name = "nightfly",
+--     lazy = false,
+--     priority = 1000,
+--     config = function ()
+--         vim.cmd.colorscheme("nightfly")
+--         vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
+--         vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
+--     end,
+-- }
+
+-- return {
+--     "folke/tokyonight.nvim",
+--     name = "tokyonight",
+--     lazy = false,
+--     priority = 1000,
+--     config = function()
+--         vim.cmd.colorscheme("tokyonight-moon")
+--         vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
+--         vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
+--     end,
+-- }
+
+--- lua/plugins/completions.lua ---
+return {
+    {
+        "hrsh7th/nvim-cmp",
+        event = "InsertEnter",
+        dependencies = {
+            "hrsh7th/cmp-nvim-lsp",
+            "L3MON4D3/LuaSnip",
+            "saadparwaiz1/cmp_luasnip",
+            "rafamadriz/friendly-snippets",
+            { "roobert/tailwindcss-colorizer-cmp.nvim", config = true },
+        },
+        config = function()
+            local cmp = require("cmp")
+
+            require("luasnip.loaders.from_vscode").lazy_load()
+            cmp.setup({
+                snippet = {
+                    -- REQUIRED - you must specify a snippet engine
+                    expand = function(args)
+                        require("luasnip").lsp_expand(args.body) -- For `luasnip` users.
+                    end,
+                },
+                window = {
+                    completion = cmp.config.window.bordered(),
+                    documentation = cmp.config.window.bordered(),
+                },
+                mapping = cmp.mapping.preset.insert({
+                    ["<C-b>"] = cmp.mapping.scroll_docs(-4),
+                    ["<C-f>"] = cmp.mapping.scroll_docs(4),
+                    ["<C-j>"] = cmp.mapping.select_next_item(),
+                    ["<C-k>"] = cmp.mapping.select_prev_item(),
+                    ["<C-a>"] = cmp.mapping.complete(),
+                    ["<C-e>"] = cmp.mapping.abort(),
+                    ["<CR>"] = cmp.mapping.confirm({ select = true }), -- Accept currently selected item. Set `select` to `false` to only confirm explicitly selected items.
+                }),
+                sources = cmp.config.sources({
+                    { name = "nvim_lsp" },
+                    { name = "luasnip" }, -- For luasnip users.
+                }, {
+                    { name = "buffer" },
+                }),
+            })
+
+            -- cmp.config.formatting = {
+            --     format = require("tailwindcss-colorizer-cmp").formatter,
+            -- }
+        end,
+        opts = function(_, opts)
+            opts.formatting = opts.formatting or {}
+            local format_kinds = opts.formatting.format or function(_, item)
+                return item
+            end
+
+            opts.formatting.format = function(entry, item)
+                item = format_kinds(entry, item)
+                return require("tailwindcss-colorizer-cmp").formatter(entry, item)
+            end
+        end,
+    },
+}
+
+--- lua/plugins/cursoranimation.lua ---
+-- return {}
+return {
+    "sphamba/smear-cursor.nvim",
+
+    opts = {
+        enabled = true,
+        trailing_stiffness = 0.7,
+        stiffness = 0.8,
+        distance_stop_animation = 0.1,
+        time_interval = 5,
+        -- Smear cursor when switching buffers or windows.
+        smear_between_buffers = true,
+
+        -- Smear cursor when moving within line or to neighbor lines.
+        -- Use `min_horizontal_distance_smear` and `min_vertical_distance_smear` for finer control
+        smear_between_neighbor_lines = true,
+
+        -- Draw the smear in buffer space instead of screen space when scrolling
+        scroll_buffer_space = true,
+
+        -- Set to `true` if your font supports legacy computing symbols (block unicode symbols).
+        -- Smears and particles will look a lot less blocky.
+        legacy_computing_symbols_support = false,
+
+        -- Smear cursor in insert mode.
+        -- See also `vertical_bar_cursor_insert_mode` and `distance_stop_animating_vertical_bar`.
+        smear_insert_mode = false
+    },
+}
+
+--- lua/plugins/fugitive.lua ---
+return {
+	"tpope/vim-fugitive",
+	config = function()
+		vim.keymap.set("n", "<leader>gs", vim.cmd.Git, { desc = "Ver git status" })
+
+		local ThePrimeagen_Fugitive = vim.api.nvim_create_augroup("ThePrimeagen_Fugitive", {})
+
+		local autocmd = vim.api.nvim_create_autocmd
+		autocmd("BufWinEnter", {
+			group = ThePrimeagen_Fugitive,
+			pattern = "*",
+			callback = function()
+				if vim.bo.ft ~= "fugitive" then
+					return
+				end
+
+				local bufnr = vim.api.nvim_get_current_buf()
+				vim.keymap.set("n", "<leader>p", function()
+					vim.cmd.Git("push")
+				end, { buffer = bufnr, remap = false, desc = "git push" })
+
+				vim.keymap.set(
+					"n",
+					"<leader>u",
+					"<cmd> Git pull --rebase <CR>",
+					{ buffer = bufnr, remap = false, desc = "git pull --rebase" }
+				)
+
+				vim.keymap.set(
+					"n",
+					"<leader>R",
+					"<cmd> Git restore . <CR>",
+					{ buffer = bufnr, remap = false, desc = "git restore todos los cambios" }
+				)
+
+				-- NOTE: It allows me to easily set the branch i am pushing and any tracking
+				-- needed if i did not set the branch up correctly
+				vim.keymap.set(
+					"n",
+					"<leader>t",
+					":Git push -u origin ",
+					{ buffer = bufnr, remap = false, desc = "git push a la rama que especifiques" }
+				)
+
+				vim.keymap.set(
+					"n",
+					"<leader>a",
+					":Git add -A <CR>",
+					{ buffer = bufnr, remap = false, desc = "git add todos los ficheros" }
+				)
+
+				vim.keymap.set(
+					"n",
+					"<leader>c",
+					":Git commit <CR>",
+					{ buffer = bufnr, remap = false, desc = "git commit" }
+				)
+				vim.keymap.set(
+					"n",
+					"<leader>m",
+					":Git merge ",
+					{ desc = "Fusionar cambios con otra rama <escribir la otra rama>" }
+				)
+			end,
+		})
+
+		vim.keymap.set("n", "<leader>grc", ":Git checkout ", { desc = "Cambiar de rama a <escribir rama>" })
+		vim.keymap.set("n", "<leader>gb", ":Git blame<CR>", { desc = "Muestra el blame del archivo actual" })
+		vim.keymap.set(
+			"n",
+			"<leader>gna",
+			":Git checkout -b alvarolopez-",
+			{ desc = "Crear nueva rama (alvarolopez-) en git y moverse a dicha rama" }
+		)
+		vim.keymap.set(
+			"n",
+			"<leader>gnb",
+			":Git checkout -b ",
+			{ desc = "Crear una nueva rama de git y moverse a dicha rama" }
+		)
+		vim.keymap.set("n", "<leader>ga", ":Git add %<CR>", { desc = "Añade el archivo actual al staging area" })
+		vim.keymap.set("n", "<leader>jd", ":Gdiff<CR>", { silent = true, desc = "Ver cambios del archivo actual" })
+		vim.keymap.set("n", "gf", "<cmd>diffget //2<CR>")
+		vim.keymap.set("n", "gj", "<cmd>diffget //3<CR>")
+	end,
+}
+
+--- lua/plugins/gitsigns.lua ---
+return {
+    "lewis6991/gitsigns.nvim",
+    config = function()
+        require("gitsigns").setup()
+        vim.keymap.set(
+            "n",
+            "<leader>gp",
+            ":Gitsigns preview_hunk <CR>",
+            { silent = true, desc = "Ver los cambios en la linea actual" }
+        )
+        vim.keymap.set(
+            "n",
+            "<leader>gt",
+            ":Gitsigns toggle_current_line_blame <CR>",
+            { silent = true, desc = "Ver quién ha hecho los cambios en la línea actual" }
+        )
+    end,
+}
+
+--- lua/plugins/godot.lua ---
+return {
+    "habamax/vim-godot"
+}
+
+--- lua/plugins/harpoon.lua ---
+return {
+    "harpoon",
+    dir = vim.env.HOME .. "/.extras/harpoon",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    config = function ()
+        local harpoon = require("harpoon")
+
+        harpoon:setup()
+
+        vim.keymap.set("n", "<leader>a", function() harpoon:list():add() end, {desc = "add current file to harpoon list"})
+        vim.keymap.set("n", "<leader>A", function() harpoon:list():prepend() end, {desc = "prepend current file to harpoon list"})
+        vim.keymap.set("n", "<leader>h", function() harpoon.ui:toggle_quick_menu(harpoon:list()) end, {desc = "toggle harpoon quick menu"})
+
+        vim.keymap.set("n", "<leader>q", function() harpoon:list():select(1) end, {desc = "harpoon select 1"})
+        vim.keymap.set("n", "<leader>w", function() harpoon:list():select(2) end, {desc = "harpoon select 2"})
+        vim.keymap.set("n", "<leader>e", function() harpoon:list():select(3) end, {desc = "harpoon select 3"})
+        vim.keymap.set("n", "<leader>d", function() harpoon:list():select(4) end, {desc = "harpoon select 4"})
+
+        vim.keymap.set("n", "<leader><C-q>", function() harpoon:list():replace_at(1) end, {desc = "harpoon replace at 1"})
+        vim.keymap.set("n", "<leader><C-w>", function() harpoon:list():replace_at(2) end, {desc = "harpoon replace at 2"})
+        vim.keymap.set("n", "<leader><C-e>", function() harpoon:list():replace_at(3) end, {desc = "harpoon replace at 3"})
+        vim.keymap.set("n", "<leader><C-d>", function() harpoon:list():replace_at(4) end, {desc = "harpoon replace at 4"})
+    end
+
+    }
+
+--- lua/plugins/java.lua ---
+return {
+	"mfussenegger/nvim-jdtls",
+	ft = "java",
+}
+
+--- lua/plugins/lsp-config.lua ---
+return {
+    "neovim/nvim-lspconfig",
+    lazy = false,
+    dependencies = {
+        "williamboman/mason.nvim",
+        "williamboman/mason-lspconfig.nvim",
+        "hrsh7th/cmp-nvim-lsp", -- Added to ensure capabilities work
+        "vale1410/vim-minizinc",
+    },
+    config = function()
+        local mason = require("mason")
+        local mason_lspconfig = require("mason-lspconfig")
+        local capabilities = require("cmp_nvim_lsp").default_capabilities()
+
+        mason.setup()
+        mason_lspconfig.setup({
+            ensure_installed = { "lua_ls", "ts_ls", "gopls", "tailwindcss", "clangd", "pyright" },
+            -- This is the modern way to set up servers with Mason
+            handlers = {
+                -- Default handler for all servers not specifically defined below
+                function(server_name)
+                    require("lspconfig")[server_name].setup({
+                        capabilities = capabilities,
+                    })
+                end,
+
+                -- Custom handler for Pyright (to keep your special path logic)
+                ["pyright"] = function()
+                    require("lspconfig").pyright.setup({
+                        capabilities = capabilities,
+                        filetypes = { "python" },
+                    })
+                end,
+
+                -- Custom handler for clangd
+                ["clangd"] = function()
+                    require("lspconfig").clangd.setup({
+                        capabilities = capabilities,
+                        filetypes = { "c", "cpp" },
+                    })
+                end,
+            },
+        })
+
+        -- Keep your keymaps as they were
+        vim.keymap.set("n", "<leader>gd", vim.lsp.buf.definition, { desc = "LSP go to definition" })
+        vim.keymap.set("n", "K", vim.lsp.buf.hover, { desc = "LSP show info" })
+        vim.keymap.set("n", "<leader>vws", vim.lsp.buf.workspace_symbol, { desc = "LSP search workspace" })
+        vim.keymap.set("n", "<leader>vd", vim.diagnostic.open_float, { desc = "LSP open info" })
+        vim.keymap.set("n", "[d", vim.diagnostic.goto_next, { desc = "Next diagnostic" })
+        vim.keymap.set("n", "]d", vim.diagnostic.goto_prev, { desc = "Prev diagnostic" })
+        vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, { desc = "Code Action" })
+        vim.keymap.set("n", "<leader>rr", vim.lsp.buf.references, { desc = "References" })
+        vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, { desc = "Rename" })
+        vim.keymap.set("i", "<C-h>", vim.lsp.buf.signature_help, { desc = "Signature Help" })
+    end,
+}
+
+--- lua/plugins/markdown-preview.lua ---
+return {
+  "iamcco/markdown-preview.nvim",
+  cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
+  build = "cd app && yarn install",
+  init = function()
+    vim.g.mkdp_filetypes = { "markdown" }
+  end,
+  ft = { "markdown" },
+}
+
+--- lua/plugins/mason.lua ---
+return {
+    {
+        "mason-org/mason.nvim",
+        opts = {
+            ui = {
+                icons = {
+                    package_installed = "✅",
+                    package_pending = "➡️",
+                    package_uninstalled = "❌",
+                }
+            }
+        }
+    },
+    {
+        "williamboman/mason-lspconfig.nvim",
+        opts = {
+            automatic_enable = {
+                exclude = {
+                    "jdtls"
+                }
+            }
+        }
+    }
+}
+
+--- lua/plugins/neo-tree.lua ---
+return {
+	"nvim-neo-tree/neo-tree.nvim",
+	branch = "v3.x",
+	dependencies = {
+		"nvim-lua/plenary.nvim",
+		"nvim-tree/nvim-web-devicons", -- not strictly required, but recommended
+		"MunifTanjim/nui.nvim",
+	},
+	cmd = "Neotree",
+	keys = {
+		{ "<leader>n", ":Neotree filesystem toggle right<CR>", desc = "Toggle Neotree" },
+	},
+	config = function()
+		require("neo-tree").setup({
+			filesystem = {
+				filtered_items = {
+					visible = true,
+					hide_dotfiles = false,
+					hide_gitignored = true,
+				},
+			},
+            event_handlers = {
+                {
+                    event = "file_open_requested",
+                    handler = function()
+                        require("neo-tree.command").execute({action = "close"})
+                    end
+                }
+            }
+		})
+		vim.keymap.set("n", "<leader>n", ":Neotree filesystem toggle right<CR>", { silent = true })
+	end,
+}
+
+--- lua/plugins/none-ls.lua ---
+return {
+    "nvimtools/none-ls.nvim",
+    dependencies = {
+        "nvimtools/none-ls-extras.nvim",
+    },
+    config = function()
+        local augroup = vim.api.nvim_create_augroup("LspFormatting", {})
+        local null_ls = require("null-ls")
+        null_ls.setup({
+            sources = {
+                null_ls.builtins.formatting.stylua,
+                null_ls.builtins.formatting.black,
+                null_ls.builtins.formatting.isort,
+                null_ls.builtins.formatting.gofmt,
+                null_ls.builtins.formatting.goimports_reviser,
+                null_ls.builtins.formatting.golines,
+				null_ls.builtins.formatting.prettierd.with({
+					prefer_local = "node_modules/.bin",
+				}),
+				null_ls.builtins.formatting.clang_format,
+				-- require("none-ls.diagnostics.eslint_d"),
+			},
+		})
+                -- require("none-ls.diagnostics.eslint_d"),
+        vim.api.nvim_create_autocmd("BufWritePre", {
+            pattern = { "*.js", "*.ts", "*.jsx", "*.tsx", "*.json", "*.html", "*.css" },
+            callback = function()
+                vim.lsp.buf.format()
+            end,
+        })
+        vim.api.nvim_create_autocmd("FileType", {
+            pattern = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
+            callback = function()
+                vim.lsp.buf.format({
+                    filter = function(client)
+                        return client.name == "null-ls"
+                    end,
+                })
+            end,
+        })
+
+        vim.keymap.set("n", "<leader>gf", vim.lsp.buf.format, { desc = "format current file" })
+    end,
+}
+
+--- lua/plugins/nvim-colorizer.lua ---
+return {
+	"catgoose/nvim-colorizer.lua",
+	event = "BufReadPre",
+	config = function()
+		-- Asegúrate de usar la ruta correcta para el módulo
+		local status, colorizer = pcall(require, "colorizer")
+		if status then
+			colorizer.setup({
+                user_default_options = {
+                    tailwind = true,
+                }
+            })
+		else
+			print("Error al cargar colorizer: " .. colorizer)
+		end
+	end,
+}
+
+--- lua/plugins/refactor.lua ---
+return {
+    "ThePrimeagen/refactoring.nvim",
+    dependencies = {
+        "nvim-lua/plenary.nvim",
+        "nvim-treesitter/nvim-treesitter",
+        "nvim-telescope/telescope.nvim"
+    },
+    config = function()
+        require("refactoring").setup({})
+        require("telescope").load_extension("refactoring")
+        vim.keymap.set({ "n", "x" }, "<leader>pr", function()
+            require('telescope').extensions.refactoring.refactors()
+        end)
+    end,
+}
+
+--- lua/plugins/statusline.lua ---
+local python_version_cache = nil
+
+local function lsp_show_clients()
+    local clients = vim.lsp.get_clients({ bufnr = 0 })    -- Obtén los clientes activos para el buffer actual
+    if next(clients) == nil then
+        return "No LSP"
+    end
+    local client_names = {}
+    for _, client in pairs(clients) do
+        table.insert(client_names, client.name)
+    end
+    return "LSP: " .. table.concat(client_names, ", ")    -- Combina los nombres de los clientes
+end
+
+local function python_venv()
+    local env_name = nil
+
+	if vim.env.CONDA_DEFAULT_ENV and vim.env.CONDA_DEFAULT_ENV ~= "" then
+		env_name = vim.env.CONDA_DEFAULT_ENV
+	elseif vim.env.VIRTUAL_ENV and vim.env.VIRTUAL_ENV ~= "" then
+		env_name = vim.fn.fnamemodify(vim.env.VIRTUAL_ENV, ":t")
+	else
+		env_name = "GLOBAL"
+	end
+
+	-- Cachear versión para evitar llamadas repetidas
+	if not python_version_cache then
+		local output = vim.fn.system("python --version 2>&1")
+		local version = output:match("Python%s+([%d%.]+)")
+		python_version_cache = version or "?"
+	end
+
+	return string.format("🐍 %s (%s)", env_name, python_version_cache)
+end
+return {
+    "nvim-lualine/lualine.nvim",
+    dependencies = { "nvim-tree/nvim-web-devicons" },
+    config = function()
+        require("lualine").setup({
+            options = {
+                icons_enabled = true,
+                theme = "auto",
+                component_separators = { left = "", right = "" },
+                section_separators = { left = "", right = "" },
+                disabled_filetypes = {},
+                always_divide_middle = true,
+                globalstatus = true,
+            },
+            sections = {
+                -- Izquierda: Modo y archivo
+                lualine_a = {
+                    {
+                        "mode",
+                        fmt = function(str)
+                            return str:sub(1, 1):upper() .. str:sub(2):lower()
+                        end,
+                        icon = "", -- Icono de Neovim
+                    },
+                },
+                lualine_b = {
+                    {
+                        "filename",
+                        file_status = true, -- Muestra si está modificado
+                        path = 1, -- Muestra ruta relativa
+                        symbols = { modified = " ", readonly = " ", unnamed = "[No Name]" },
+                    },
+                },
+                -- Centro: Git y diagnósticos
+                lualine_c = {
+                    {
+                        "branch",
+                        icon = "", -- Icono de rama de Git
+                    },
+                    {
+                        "diff",
+                        symbols = { added = " ", modified = " ", removed = " " },
+                    },
+                    {
+                        "diagnostics",
+                        sources = { "nvim_diagnostic" },
+                        sections = { "error", "warn", "info", "hint" },
+                        symbols = { error = " ", warn = " ", info = " ", hint = " " },
+                        diagnostics_color = {
+                            error = { fg = "#e86671" },
+                            warn = { fg = "#e5c07b" },
+                            info = { fg = "#61afef" },
+                            hint = { fg = "#56b6c2" },
+                        },
+                    },
+                },
+                -- Derecha: LSP, tipo de archivo, progreso
+                lualine_x = {
+                    {
+                        python_venv,
+                        cond = function ()
+                            return vim.bo.filetype == "python"
+                        end,
+                    },
+                    {
+                        lsp_show_clients,
+                        icon = " ", -- Icono para LSP
+                    },
+                    "filetype",
+                },
+                lualine_y = {
+                    {
+                        "progress",
+                        icon = "",
+                    },
+                },
+                lualine_z = {
+                    {
+                        "location",
+                        icon = "",
+                    },
+                },
+            },
+            inactive_sections = {
+                lualine_a = {},
+                lualine_b = {},
+                lualine_c = { "filename" },
+                lualine_x = { "location" },
+                lualine_y = {},
+                lualine_z = {},
+            },
+            extensions = { "nvim-tree", "quickfix" }, -- Extensiones útiles
+        })
+    end,
+}
+
+--- lua/plugins/surround.lua ---
+return {
+    "tpope/vim-surround",
+    lazy = false,
+    dependencies = {"tpope/vim-repeat"},
+}
+
+--- lua/plugins/telescope.lua ---
+return {
+    {
+        "nvim-telescope/telescope.nvim",
+        tag = "0.1.8",
+        -- or                              , branch = '0.1.x',
+        dependencies = { "nvim-lua/plenary.nvim" },
+        config = function()
+            local builtin = require("telescope.builtin")
+            vim.keymap.set("n", "<C-p>", function()
+                builtin.find_files({ hidden = true })
+            end, { desc = "telescope find files" })
+            vim.keymap.set("n", "<leader>p", function()
+                builtin.git_files({ hidden = true })
+            end, { desc = "telescope find git files" })
+            vim.keymap.set("n", "<leader>pws", builtin.grep_string, { desc = "telescope search a string in project" })
+            vim.keymap.set("n", "<leader>ps", function()
+                builtin.grep_string({ search = vim.fn.input("Grep > ") })
+            end, { desc = "telescope search string" })
+            vim.keymap.set("n", "<leader>vh", builtin.help_tags, { desc = "telescope search for help tags" })
+
+            vim.keymap.set(
+                "n",
+                "<leader>gc",
+                ":Telescope git_commits<CR>",
+                { silent = true, desc = "Buscar git commits" }
+            )
+
+            vim.keymap.set(
+                "n",
+                "<leader>gr",
+                ":Telescope git_branches<CR>",
+                { silent = true, desc = "Buscar ramas de git" }
+            )
+        end,
+    },
+    {
+        "nvim-telescope/telescope-ui-select.nvim",
+        dependencies = {"nvim-telescope/telescope.nvim"},
+        config = function()
+            require("telescope").setup({
+                extensions = {
+                    ["ui-select"] = {
+                        require("telescope.themes").get_dropdown({}),
+                    },
+                },
+            })
+            require("telescope").load_extension("ui-select")
+        end,
+    },
+}
+
+--- lua/plugins/treesitter.lua ---
+return {
+    {
+        "nvim-treesitter/nvim-treesitter",
+        branch = "master",
+        build = ":TSUpdate",
+        config = function()
+            local config = require("nvim-treesitter.configs")
+            config.setup({
+                auto_install = true,
+                highlight = { enable = true },
+                indent = { enable = true },
+            })
+        end,
+    },
+    {
+        "nvim-treesitter/nvim-treesitter-context",
+        dependencies = { "nvim-treesitter/nvim-treesitter" },
+        event = "BufReadPost",
+        config = function()
+            vim.keymap.set("n", "[c", function()
+                require("treesitter-context").go_to_context(vim.v.count1)
+            end, { silent = true })
+        end
+    }
+
+}
+
+--- lua/plugins/trouble.lua ---
+return {
+  "folke/trouble.nvim",
+  opts = {}, -- for default options, refer to the configuration section for custom setup.
+  cmd = "Trouble",
+  keys = {
+    {
+      "<leader>tt",
+      "<cmd>Trouble diagnostics toggle<cr>",
+      desc = "Diagnostics (Trouble)",
+    },
+    {
+      "<leader>tX",
+      "<cmd>Trouble diagnostics toggle filter.buf=0<cr>",
+      desc = "Buffer Diagnostics (Trouble)",
+    },
+    {
+      "<leader>cs",
+      "<cmd>Trouble symbols toggle focus=false<cr>",
+      desc = "Symbols (Trouble)",
+    },
+    {
+      "<leader>cl",
+      "<cmd>Trouble lsp toggle focus=false win.position=right<cr>",
+      desc = "LSP Definitions / references / ... (Trouble)",
+    },
+    {
+      "<leader>xL",
+      "<cmd>Trouble loclist toggle<cr>",
+      desc = "Location List (Trouble)",
+    },
+    {
+      "<leader>xQ",
+      "<cmd>Trouble qflist toggle<cr>",
+      desc = "Quickfix List (Trouble)",
+    },
+  },
+}
+
+--- lua/plugins/undotree.lua ---
+return {
+	"mbbill/undotree",
+
+	config = function()
+		vim.keymap.set("n", "<leader>u", vim.cmd.UndotreeToggle, {desc = "Toggle undo tree"})
+	end,
+}
+
+--- lua/plugins/vimbegood.lua ---
+return {
+    'ThePrimeagen/vim-be-good'
+}
+
+--- lua/plugins/which-key.lua ---
+return {
+    "folke/which-key.nvim",
+    dependencies = { "echasnovski/mini.icons" },
+    event = "VeryLazy",
+    opts = {
+        -- your configuration comes here
+        -- or leave it empty to use the default settings
+        -- refer to the configuration section below
+    },
+    keys = {
+        {
+            "<leader>?",
+            function()
+                require("which-key").show({ global = false })
+            end,
+            desc = "Buffer Local Keymaps (which-key)",
+        },
+    },
+    config = function()
+        local wk = require("which-key")
+
+        wk.add({
+            { "ys",   group = "Surround (añadir)" },
+            { "ysw",  desc = "Rodear palabra" },
+            { "ysi",  desc = "Rodear dentro" },
+
+            { "ds",   group = "Surround (eliminar)" },
+            { "ds(",  desc = "Eliminar paréntesis" },
+            { "ds{",  desc = "Eliminar llaves" },
+            { "ds[",  desc = "Eliminar corchetes" },
+            { "ds'",  desc = "Eliminar comillas simples" },
+            { 'ds"',  desc = "Eliminar comillas dobles" },
+
+            { "cs",   group = "Surround (cambiar)" },
+            { "cs)(", desc = "Cambiar paréntesis a otros" },
+            { "cs'{", desc = "Cambiar comillas a llaves" },
+        }, { mode = "n" })
+
+        wk.add({
+            { "S", desc = "Añadir Surround" },
+        }, { mode = "v" })
+    end,
+}
+
+--- terminal/ohmyposh ---
+oh-my-posh init pwsh --config 'C:\Users\Usuario\AppData\Local\Programs\oh-my-posh\themes\montys.omp.json' | Invoke-Expression
+Import-Module Terminal-Icons
+Set-PSReadLineOption -PredictionViewStyle ListView
+
+--- terminal/termConf.json ---
+{
+    "$help": "https://aka.ms/terminal-documentation",
+    "$schema": "https://aka.ms/terminal-profiles-schema",
+    "actions": 
+    [
+        {
+            "command": "unbound",
+            "keys": "ctrl+tab"
+        },
+        {
+            "command": "unbound",
+            "keys": "ctrl+shift+tab"
+        },
+        {
+            "command": "unbound",
+            "keys": "ctrl+shift+6"
+        },
+        {
+            "command": 
+            {
+                "action": "copy",
+                "singleLine": false
+            },
+            "id": "User.copy.644BA8F2",
+            "keys": "ctrl+c"
+        },
+        {
+            "command": "paste",
+            "id": "User.paste",
+            "keys": "ctrl+v"
+        },
+        {
+            "command": "find",
+            "id": "User.find",
+            "keys": "ctrl+shift+f"
+        },
+        {
+            "command": 
+            {
+                "action": "splitPane",
+                "split": "auto",
+                "splitMode": "duplicate"
+            },
+            "id": "User.splitPane.A6751878",
+            "keys": "alt+shift+d"
+        },
+        {
+            "command": 
+            {
+                "action": "nextTab"
+            },
+            "id": "User.nextTab.0",
+            "keys": "ctrl+alt+right"
+        },
+        {
+            "command": 
+            {
+                "action": "prevTab"
+            },
+            "id": "User.prevTab.0",
+            "keys": "ctrl+alt+left"
+        }
+    ],
+    "copyFormatting": "none",
+    "copyOnSelect": false,
+    "defaultProfile": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
+    "newTabMenu": 
+    [
+        {
+            "type": "remainingProfiles"
+        }
+    ],
+    "profiles": 
+    {
+        "defaults": 
+        {
+            "backgroundImage": "C:\\Users\\Usuario\\backgrounds\\fondo_zelda.jpg",
+            "backgroundImageOpacity": 0.19,
+            "backgroundImageStretchMode": "uniformToFill",
+            "colorScheme": "Dracula",
+            "cursorShape": "filledBox",
+            "experimental.retroTerminalEffect": false,
+            "font": 
+            {
+                "face": "FiraCode Nerd Font Mono",
+                "size": 14,
+                "weight": "medium"
+            },
+            "useAcrylic": true
+        },
+        "list": 
+        [
+            {
+                "commandline": "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
+                "hidden": false,
+                "name": "Windows PowerShell"
+            },
+            {
+                "commandline": "%SystemRoot%\\System32\\cmd.exe",
+                "guid": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
+                "hidden": false,
+                "name": "S\u00edmbolo del sistema"
+            },
+            {
+                "guid": "{2c4de342-38b7-51cf-b940-2309a097f518}",
+                "hidden": true,
+                "name": "Ubuntu",
+                "source": "Windows.Terminal.Wsl"
+            },
+            {
+                "guid": "{b453ae62-4e3d-5e58-b989-0a998ec441b8}",
+                "hidden": false,
+                "name": "Azure Cloud Shell",
+                "source": "Windows.Terminal.Azure"
+            },
+            {
+                "guid": "{ae016d26-f0fa-5cf1-8516-a5b3a104d66e}",
+                "hidden": false,
+                "name": "Developer Command Prompt for VS 2022",
+                "source": "Windows.Terminal.VisualStudio"
+            },
+            {
+                "guid": "{494a02e8-6f47-526e-91ec-65c02fe6434c}",
+                "hidden": false,
+                "name": "Developer PowerShell for VS 2022",
+                "source": "Windows.Terminal.VisualStudio"
+            },
+            {
+                "guid": "{51855cb2-8cce-5362-8f54-464b92b32386}",
+                "hidden": false,
+                "name": "Ubuntu",
+                "source": "CanonicalGroupLimited.Ubuntu_79rhkp1fndgsc"
+            },
+            {
+                "guid": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
+                "hidden": false,
+                "name": "PowerShell",
+                "source": "Windows.Terminal.PowershellCore"
+            }
+        ]
+    },
+    "schemes": 
+    [
+        {
+            "background": "#1E1F29",
+            "black": "#000000",
+            "blue": "#BD93F9",
+            "brightBlack": "#555555",
+            "brightBlue": "#BD93F9",
+            "brightCyan": "#8BE9FD",
+            "brightGreen": "#50FA7B",
+            "brightPurple": "#FF79C6",
+            "brightRed": "#FF5555",
+            "brightWhite": "#FFFFFF",
+            "brightYellow": "#F1FA8C",
+            "cursorColor": "#BBBBBB",
+            "cyan": "#8BE9FD",
+            "foreground": "#F8F8F2",
+            "green": "#50FA7B",
+            "name": "Dracula",
+            "purple": "#FF79C6",
+            "red": "#FF5555",
+            "selectionBackground": "#44475A",
+            "white": "#BBBBBB",
+            "yellow": "#F1FA8C"
+        },
+        {
+            "background": "#111E2A",
+            "black": "#000000",
+            "blue": "#6C9BF5",
+            "brightBlack": "#304B66",
+            "brightBlue": "#6C9BF5",
+            "brightCyan": "#64E0FF",
+            "brightGreen": "#7AFDE1",
+            "brightPurple": "#FF4FA1",
+            "brightRed": "#FC644D",
+            "brightWhite": "#FFFFFF",
+            "brightYellow": "#FFF09B",
+            "cursorColor": "#FFFFFF",
+            "cyan": "#64E0FF",
+            "foreground": "#C0C9E5",
+            "green": "#7AFDE1",
+            "name": "Rapture",
+            "purple": "#FF4FA1",
+            "red": "#FC644D",
+            "selectionBackground": "#304B66",
+            "white": "#C0C9E5",
+            "yellow": "#FFF09B"
+        }
+    ],
+    "theme": "dark",
+    "themes": [],
+    "useAcrylicInTabRow": true
+}
+
