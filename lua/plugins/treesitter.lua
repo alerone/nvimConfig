@@ -5,6 +5,9 @@ return {
         build = ":TSUpdate",
         config = function()
             local config = require("nvim-treesitter.configs")
+            local install = require("nvim-treesitter.install")
+            install.prefer_git = true
+            install.compilers = {"gcc", "clang"}
             config.setup({
                 auto_install = true,
                 highlight = { enable = true },
