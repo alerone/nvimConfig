@@ -3,11 +3,11 @@ return {
     dependencies = {
         "nvim-lua/plenary.nvim",
         "nvim-treesitter/nvim-treesitter",
-        "nvim-telescope/telescope.nvim"
+        "nvim-telescope/telescope.nvim",
+        "lewis6991/async.nvim",
     },
     config = function()
         require("refactoring").setup({})
-        require("telescope").load_extension("refactoring")
         vim.keymap.set({ "n", "x" }, "<leader>pr", function()
             require('telescope').extensions.refactoring.refactors()
         end)
