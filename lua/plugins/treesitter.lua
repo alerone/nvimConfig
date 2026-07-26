@@ -1,29 +1,67 @@
+local languages = {
+    "lua",
+    "vim",
+    "vimdoc",
+    "bash",
+    "markdown",
+    "markdown_inline",
+    "gitignore",
+}
+
 return {
     {
         "nvim-treesitter/nvim-treesitter",
-        branch = "master",
+        branch = "main",
         build = ":TSUpdate",
+        lazy = false,
+
         config = function()
-            local config = require("nvim-treesitter.configs")
-            local install = require("nvim-treesitter.install")
-            install.prefer_git = true
-            install.compilers = {"gcc", "clang"}
-            config.setup({
-                auto_install = true,
-                highlight = { enable = true },
-                indent = { enable = true },
+            local treesitter = require("nvim-treesitter")
+
+            treesitter.setup({})
+
+            -- Replaces `ensure_installed` from the old API.
+            treesitter.install(languages)
+
+            -- Replaces `highlight.enable = true`.
+            vim.api.nvim_create_autocmd("FileType", {
+                pattern = languages,
+                callback = function(args)
+                    pcall(vim.treesitter.start, args.buf)
+                end,
+            })
+
+            -- Replaces `indent.enable = true`.
+            vim.api.nvim_create_autocmd("FileType", {
+                pattern = languages,
+                callback = function(args)
+                    vim.bo[args.buf].indentexpr =
+                        "v:lua.require'nvim-treesitter'.indentexpr()"
+                end,
             })
         end,
     },
+
     {
         "nvim-treesitter/nvim-treesitter-context",
-        dependencies = { "nvim-treesitter/nvim-treesitter" },
+        dependencies = {
+            "nvim-treesitter/nvim-treesitter",
+        },
         event = "BufReadPost",
-        config = function()
-            vim.keymap.set("n", "[c", function()
-                require("treesitter-context").go_to_context(vim.v.count1)
-            end, { silent = true })
-        end
-    }
 
+        opts = {},
+
+        config = function(_, opts)
+            local context = require("treesitter-context")
+
+            context.setup(opts)
+
+            vim.keymap.set("n", "[c", function()
+                context.go_to_context(vim.v.count1)
+            end, {
+                silent = true,
+                desc = "Go to Treesitter context",
+            })
+        end,
+    },
 }
