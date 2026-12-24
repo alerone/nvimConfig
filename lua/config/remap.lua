@@ -90,3 +90,8 @@ vim.keymap.set("n", "<leader>fd", function()
   end
   vim.api.nvim_buf_delete(buf, { force = true })
 end, { desc = "Delete current file" })
+
+-- Common typo: :W should save, not open :WhichKey
+vim.api.nvim_create_user_command("W", function(o)
+  vim.cmd.write({ args = o.fargs, bang = o.bang })
+end, { nargs = "?", bang = true, complete = "file", desc = "Save file" })
