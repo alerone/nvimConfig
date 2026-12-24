@@ -4,6 +4,7 @@ return {
         event = "InsertEnter",
         dependencies = {
             "hrsh7th/cmp-nvim-lsp",
+            "hrsh7th/cmp-buffer",
             "L3MON4D3/LuaSnip",
             "saadparwaiz1/cmp_luasnip",
             "rafamadriz/friendly-snippets",
@@ -12,6 +13,14 @@ return {
         config = function()
             local cmp = require("cmp")
 
+            -- Snippets de HTML también en las plantillas de Angular (`htmlangular`):
+            -- load_ft_func hace que se carguen y filetype_extend que se ofrezcan
+            require("luasnip").setup({
+                load_ft_func = require("luasnip.extras.filetype_functions").extend_load_ft({
+                    htmlangular = { "html" },
+                }),
+            })
+            require("luasnip").filetype_extend("htmlangular", { "html" })
             require("luasnip.loaders.from_vscode").lazy_load()
             cmp.setup({
                 snippet = {
@@ -39,22 +48,12 @@ return {
                 }, {
                     { name = "buffer" },
                 }),
+                -- Muestra un recuadro con el color real en las sugerencias de
+                -- Tailwind y de colores CSS (cssls)
+                formatting = {
+                    format = require("tailwindcss-colorizer-cmp").formatter,
+                },
             })
-
-            -- cmp.config.formatting = {
-            --     format = require("tailwindcss-colorizer-cmp").formatter,
-            -- }
-        end,
-        opts = function(_, opts)
-            opts.formatting = opts.formatting or {}
-            local format_kinds = opts.formatting.format or function(_, item)
-                return item
-            end
-
-            opts.formatting.format = function(entry, item)
-                item = format_kinds(entry, item)
-                return require("tailwindcss-colorizer-cmp").formatter(entry, item)
-            end
         end,
     },
 }

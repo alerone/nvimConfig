@@ -20,24 +20,24 @@ return {
         local wk = require("which-key")
 
         wk.add({
-            { "ys",   group = "Surround (añadir)" },
-            { "ysw",  desc = "Rodear palabra" },
-            { "ysi",  desc = "Rodear dentro" },
+            { "ys",   group = "Surround (add)" },
+            { "ysw",  desc = "Surround word" },
+            { "ysi",  desc = "Surround inside" },
 
-            { "ds",   group = "Surround (eliminar)" },
-            { "ds(",  desc = "Eliminar paréntesis" },
-            { "ds{",  desc = "Eliminar llaves" },
-            { "ds[",  desc = "Eliminar corchetes" },
-            { "ds'",  desc = "Eliminar comillas simples" },
-            { 'ds"',  desc = "Eliminar comillas dobles" },
+            { "ds",   group = "Surround (delete)" },
+            { "ds(",  desc = "Delete parentheses" },
+            { "ds{",  desc = "Delete braces" },
+            { "ds[",  desc = "Delete brackets" },
+            { "ds'",  desc = "Delete single quotes" },
+            { 'ds"',  desc = "Delete double quotes" },
 
-            { "cs",   group = "Surround (cambiar)" },
-            { "cs)(", desc = "Cambiar paréntesis a otros" },
-            { "cs'{", desc = "Cambiar comillas a llaves" },
+            { "cs",   group = "Surround (change)" },
+            { "cs)(", desc = "Change parentheses to others" },
+            { "cs'{", desc = "Change quotes to braces" },
         }, { mode = "n" })
 
         wk.add({
-            { "S", desc = "Añadir Surround" },
+            { "S", desc = "Add surround" },
         }, { mode = "v" })
     end,
 }

@@ -11,7 +11,7 @@ return {
                 }
             })
 		else
-			print("Error al cargar colorizer: " .. colorizer)
+			print("Error loading colorizer: " .. colorizer)
 		end
 	end,
 }

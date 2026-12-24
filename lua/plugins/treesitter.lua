@@ -14,6 +14,13 @@ return {
           "markdown",
           "markdown_inline",
           "gitignore",
+          -- Las plantillas de Angular usan el filetype `htmlangular` (parser `angular`)
+          "angular",
+          "html",
+          "css",
+          "scss",
+          "javascript",
+          "typescript",
         },
         highlight = {
           enable = true,

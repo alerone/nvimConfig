@@ -12,34 +12,43 @@ return {
         local mason_lspconfig = require("mason-lspconfig")
         local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
+        -- mason-lspconfig v2 ya no usa `handlers`: activa los servidores con
+        -- vim.lsp.enable() y la configuración se define con vim.lsp.config().
+        -- Capacidades de nvim-cmp (incluye snippetSupport, necesario para cssls/html/jsonls)
+        vim.lsp.config("*", { capabilities = capabilities })
+
+        vim.lsp.config("pyright", { filetypes = { "python" } })
+        vim.lsp.config("clangd", { filetypes = { "c", "cpp" } })
+        -- Neovim detecta las plantillas de Angular como `htmlangular`, no como `html`
+        vim.lsp.config("html", { filetypes = { "html", "htmlangular" } })
+        vim.lsp.config("cssls", {
+            settings = {
+                css = { validate = true, lint = { unknownAtRules = "ignore" } },
+                scss = { validate = true, lint = { unknownAtRules = "ignore" } },
+                less = { validate = true, lint = { unknownAtRules = "ignore" } },
+            },
+        })
+
         mason.setup()
         mason_lspconfig.setup({
-            ensure_installed = { "lua_ls", "ts_ls", "gopls", "tailwindcss", "clangd", "pyright" },
-            -- This is the modern way to set up servers with Mason
-            handlers = {
-                -- Default handler for all servers not specifically defined below
-                function(server_name)
-                    require("lspconfig")[server_name].setup({
-                        capabilities = capabilities,
-                    })
-                end,
+            ensure_installed = { "lua_ls", "ts_ls", "gopls", "tailwindcss", "clangd", "pyright", "cssls", "css_variables", "html", "angularls" },
+            automatic_enable = { exclude = { "jdtls" } },
+        })
 
-                -- Custom handler for Pyright (to keep your special path logic)
-                ["pyright"] = function()
-                    require("lspconfig").pyright.setup({
-                        capabilities = capabilities,
-                        filetypes = { "python" },
+        -- css_variables solo relee un archivo si recibe didChangeWatchedFiles, pero no
+        -- pide a Neovim que se lo envíe: se le avisa al guardar para que las variables
+        -- nuevas aparezcan en los demás archivos sin reiniciar
+        vim.api.nvim_create_autocmd("BufWritePost", {
+            group = vim.api.nvim_create_augroup("CssVariablesRefresh", { clear = true }),
+            pattern = { "*.css", "*.scss", "*.sass", "*.less" },
+            callback = function(args)
+                local uri = vim.uri_from_bufnr(args.buf)
+                for _, client in ipairs(vim.lsp.get_clients({ name = "css_variables" })) do
+                    client:notify("workspace/didChangeWatchedFiles", {
+                        changes = { { uri = uri, type = vim.lsp.protocol.FileChangeType.Changed } },
                     })
-                end,
-
-                -- Custom handler for clangd
-                ["clangd"] = function()
-                    require("lspconfig").clangd.setup({
-                        capabilities = capabilities,
-                        filetypes = { "c", "cpp" },
-                    })
-                end,
-            },
+                end
+            end,
         })
 
         -- Keep your keymaps as they were

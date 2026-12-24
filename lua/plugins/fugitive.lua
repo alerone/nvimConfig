@@ -1,7 +1,7 @@
 return {
 	"tpope/vim-fugitive",
 	config = function()
-		vim.keymap.set("n", "<leader>gs", vim.cmd.Git, { desc = "Ver git status" })
+		vim.keymap.set("n", "<leader>gs", vim.cmd.Git, { desc = "Open git status" })
 
 		local ThePrimeagen_Fugitive = vim.api.nvim_create_augroup("ThePrimeagen_Fugitive", {})
 
@@ -30,7 +30,7 @@ return {
 					"n",
 					"<leader>R",
 					"<cmd> Git restore . <CR>",
-					{ buffer = bufnr, remap = false, desc = "git restore todos los cambios" }
+					{ buffer = bufnr, remap = false, desc = "git restore all changes" }
 				)
 
 				-- NOTE: It allows me to easily set the branch i am pushing and any tracking
@@ -39,14 +39,14 @@ return {
 					"n",
 					"<leader>t",
 					":Git push -u origin ",
-					{ buffer = bufnr, remap = false, desc = "git push a la rama que especifiques" }
+					{ buffer = bufnr, remap = false, desc = "git push to the given branch" }
 				)
 
 				vim.keymap.set(
 					"n",
 					"<leader>a",
 					":Git add -A <CR>",
-					{ buffer = bufnr, remap = false, desc = "git add todos los ficheros" }
+					{ buffer = bufnr, remap = false, desc = "git add all files" }
 				)
 
 				vim.keymap.set(
@@ -59,27 +59,27 @@ return {
 					"n",
 					"<leader>m",
 					":Git merge ",
-					{ desc = "Fusionar cambios con otra rama <escribir la otra rama>" }
+					{ desc = "Merge another branch <type branch>" }
 				)
 			end,
 		})
 
-		vim.keymap.set("n", "<leader>grc", ":Git checkout ", { desc = "Cambiar de rama a <escribir rama>" })
-		vim.keymap.set("n", "<leader>gb", ":Git blame<CR>", { desc = "Muestra el blame del archivo actual" })
+		vim.keymap.set("n", "<leader>grc", ":Git checkout ", { desc = "Switch to branch <type branch>" })
+		vim.keymap.set("n", "<leader>gb", ":Git blame<CR>", { desc = "Show git blame for current file" })
 		vim.keymap.set(
 			"n",
 			"<leader>gna",
 			":Git checkout -b alvarolopez-",
-			{ desc = "Crear nueva rama (alvarolopez-) en git y moverse a dicha rama" }
+			{ desc = "Create and switch to new branch (alvarolopez-)" }
 		)
 		vim.keymap.set(
 			"n",
 			"<leader>gnb",
 			":Git checkout -b ",
-			{ desc = "Crear una nueva rama de git y moverse a dicha rama" }
+			{ desc = "Create and switch to new branch" }
 		)
-		vim.keymap.set("n", "<leader>ga", ":Git add %<CR>", { desc = "Añade el archivo actual al staging area" })
-		vim.keymap.set("n", "<leader>jd", ":Gdiff<CR>", { silent = true, desc = "Ver cambios del archivo actual" })
+		vim.keymap.set("n", "<leader>ga", ":Git add %<CR>", { desc = "Stage current file" })
+		vim.keymap.set("n", "<leader>jd", ":Gdiff<CR>", { silent = true, desc = "Diff current file" })
 		vim.keymap.set("n", "gf", "<cmd>diffget //2<CR>")
 		vim.keymap.set("n", "gj", "<cmd>diffget //3<CR>")
 	end,

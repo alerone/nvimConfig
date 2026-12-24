@@ -16,6 +16,8 @@ return {
             vim.cmd.colorscheme "catppuccin"
             vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
             vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
+            -- Línea vertical (colorcolumn) más visible sobre el fondo transparente
+            vim.api.nvim_set_hl(0, "ColorColumn", { bg = "#585b70" })
         end,
     },
 }

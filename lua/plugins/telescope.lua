@@ -26,14 +26,14 @@ return {
         "n",
         "<leader>gc",
         ":Telescope git_commits<CR>",
-        { silent = true, desc = "Buscar git commits" }
+        { silent = true, desc = "telescope search git commits" }
       )
 
       vim.keymap.set(
         "n",
         "<leader>gr",
         ":Telescope git_branches<CR>",
-        { silent = true, desc = "Buscar ramas de git" }
+        { silent = true, desc = "telescope search git branches" }
       )
     end,
   },

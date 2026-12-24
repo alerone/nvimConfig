@@ -31,4 +31,62 @@ vim.keymap.set("n", "<leader>v", '"+p', {desc = "Paste from clipboard"})
 vim.keymap.set("n", "<leader>cp", function()
   local filepath = vim.fn.expand("%:p:h")
   vim.fn.setreg("+", filepath)
-end, { silent = true, desc = "Copiar la ruta del archivo actual al portapapeles" })
+end, { silent = true, desc = "Copy current file's directory to clipboard" })
+
+-- Files: create, rename and delete
+vim.keymap.set("n", "<leader>fn", [[:e <C-r>=fnameescape(expand("%:p:h"))<CR>/]], { desc = "New file in current directory" })
+
+local function current_file()
+  local path = vim.fn.expand("%:p")
+  if vim.bo.buftype ~= "" or vim.fn.filereadable(path) == 0 then
+    vim.notify("Current buffer is not a file on disk", vim.log.levels.WARN)
+    return nil
+  end
+  return path
+end
+
+vim.keymap.set("n", "<leader>fr", function()
+  local old = current_file()
+  if not old then return end
+  local buf = vim.api.nvim_get_current_buf()
+
+  vim.ui.input({ prompt = "Rename to: ", default = vim.fn.fnamemodify(old, ":t") }, function(name)
+    if not name or name == "" then return end
+    local new = vim.fs.normalize(name)
+    if not vim.startswith(new, "/") then
+      new = vim.fs.normalize(vim.fs.dirname(old) .. "/" .. new)
+    end
+    if new == old then return end
+    if vim.uv.fs_lstat(new) then
+      vim.notify("Already exists: " .. new, vim.log.levels.ERROR)
+      return
+    end
+
+    vim.api.nvim_buf_call(buf, function()
+      vim.cmd("update")
+      vim.fn.mkdir(vim.fs.dirname(new), "p")
+      local ok, err = vim.uv.fs_rename(old, new)
+      if not ok then
+        vim.notify("Could not rename: " .. err, vim.log.levels.ERROR)
+        return
+      end
+      vim.api.nvim_buf_set_name(buf, new)
+      vim.cmd("silent write!")
+      vim.cmd("edit") -- re-detect the filetype and reattach the LSP
+    end)
+  end)
+end, { desc = "Rename current file" })
+
+vim.keymap.set("n", "<leader>fd", function()
+  local path = current_file()
+  if not path then return end
+  local buf = vim.api.nvim_get_current_buf()
+
+  if vim.fn.confirm("Delete " .. vim.fn.fnamemodify(path, ":~:.") .. "?", "&Yes\n&No", 2) ~= 1 then return end
+  local ok, err = vim.uv.fs_unlink(path)
+  if not ok then
+    vim.notify("Could not delete: " .. err, vim.log.levels.ERROR)
+    return
+  end
+  vim.api.nvim_buf_delete(buf, { force = true })
+end, { desc = "Delete current file" })
