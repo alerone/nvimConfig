@@ -3,9 +3,10 @@ return {
     dependencies = { "echasnovski/mini.icons" },
     event = "VeryLazy",
     opts = {
-        -- your configuration comes here
-        -- or leave it empty to use the default settings
-        -- refer to the configuration section below
+        -- Don't open the popup just for entering a visual mode (v, V, <C-v>)
+        defer = function(ctx)
+            return ctx.mode == "v" or ctx.mode == "V" or ctx.mode == "<C-V>"
+        end,
     },
     keys = {
         {
@@ -16,8 +17,9 @@ return {
             desc = "Buffer Local Keymaps (which-key)",
         },
     },
-    config = function()
+    config = function(_, opts)
         local wk = require("which-key")
+        wk.setup(opts)
 
         wk.add({
             { "ys",   group = "Surround (add)" },
