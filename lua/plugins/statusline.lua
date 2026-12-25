@@ -1,5 +1,5 @@
 -- Statusline "Filo con Harpoon":
---   ━━━━━━ normal      …/nvim/lua/plugins/statusline.lua ●      2 errores  q w e d  8:14
+--   ━━━━━━ normal      …/nvim/lua/plugins/statusline.lua (gatito)      2 errores  q w e d  8:14
 -- Los avisos (macro, selección, búsqueda, errores, Python) solo salen cuando hacen falta.
 
 local palette = {
@@ -185,7 +185,7 @@ local function statusline()
     local name = vim.fn.expand("%:t")
     local center = { { "", "muted" }, { name ~= "" and name or "[no name]", "text" } }
     if vim.bo.modified then
-        center[#center + 1] = { " ●", "orange" }
+        center[#center + 1] = { " \u{10ca70}\u{10ca71}", "orange" } -- Gatito: fuente en terminal/kitty-font
     end
     if vim.bo.readonly then
         center[#center + 1] = { " read-only", "muted" }
@@ -218,7 +218,7 @@ local function statusline()
     notice(vim.fn.line(".") .. ":" .. vim.fn.charcol("."), "muted")
 
     -- Los huecos se calculan a mano: con "%=" el archivo se movería al salir un aviso.
-    -- Se centra solo la ruta, para que tampoco lo mueva el punto de modificado.
+    -- Se centra solo la ruta, para que tampoco lo mueva el gato de modificado.
     local left_text, left_width = render(left)
     local right_text, right_width = render(right)
     local columns = vim.o.columns
