@@ -55,7 +55,7 @@ local function redraw_now()
     vim.cmd.redrawstatus()
 end
 
-local EDGE_WIDTH = 6
+local EDGE_WIDTH = 5
 local PATH_FOLDERS = 4 -- Carpetas que se ven delante del archivo
 local harpoon_keys = { "q", "w", "e", "d" } -- Las mismas teclas que en harpoon.lua
 
@@ -66,6 +66,68 @@ local function mix(from, to, ratio)
         result = result .. string.format("%02x", math.floor(a + (b - a) * ratio + 0.5))
     end
     return result
+end
+
+-- Al cambiar de modo el filo vibra como una onda de voz y se va calmando
+local WAVE_FRAMES = 9
+local WAVE_INTERVAL = 45 -- Milisegundos entre fotogramas
+local wave = {} -- Un carácter por celda; vacío = línea plana
+local wave_timer = assert(vim.uv.new_timer())
+local wave_id = 0
+local wave_mode = nil
+
+-- Puntos braille de cada media celda, de menos a más altura, siempre sobre el centro
+local wave_left = { 0x06, 0x07, 0x46, 0x47 }
+local wave_right = { 0x30, 0x38, 0xB0, 0xB8 }
+
+local function wave_cell(strength)
+    local function level()
+        local height = math.random() * strength
+        if height < 0.2 then
+            return 1
+        end
+        return height < 0.45 and math.random(2, 3) or 4
+    end
+    local left, right = level(), level()
+    if left == 1 and right == 1 then
+        return "━"
+    end
+    return vim.fn.nr2char(0x2800 + wave_left[left] + wave_right[right])
+end
+
+local function start_wave()
+    local frame = 0
+    wave_id = wave_id + 1
+    local id = wave_id
+    wave_timer:start(0, WAVE_INTERVAL, vim.schedule_wrap(function()
+        -- Fotogramas atrasados de una onda anterior o ya terminada
+        if id ~= wave_id or frame > WAVE_FRAMES then
+            return
+        end
+        frame = frame + 1
+        if frame > WAVE_FRAMES then
+            wave_timer:stop()
+            wave = {}
+        else
+            local strength = 1 - (frame - 1) / WAVE_FRAMES
+            for i = 1, EDGE_WIDTH do
+                wave[i] = wave_cell(strength)
+            end
+        end
+        -- Redibujar encima de un "Press ENTER" borraría el mensaje
+        if vim.fn.mode():sub(1, 1) ~= "r" then
+            vim.cmd.redrawstatus()
+        end
+    end))
+end
+
+-- Lo evalúa Neovim en cada redibujado, sin recalcular el resto de la barra
+function _G.filo_edge(mode)
+    local out = {}
+    for i = 1, EDGE_WIDTH do
+        out[i] = "%#Filo_" .. mode .. i .. "#" .. (wave[i] or "━")
+    end
+    return table.concat(out)
 end
 
 local function set_highlights()
@@ -176,11 +238,10 @@ end
 local function statusline()
     local mode, mode_label = current_mode()
 
-    local left = {}
-    for i = 1, EDGE_WIDTH do
-        left[i] = { "━", mode .. i }
+    if wave_mode and wave_mode ~= mode and mode ~= "Prompt" then
+        start_wave()
     end
-    left[#left + 1] = { "  " .. mode_label, mode }
+    wave_mode = mode
 
     local name = vim.fn.expand("%:t")
     local center = { { "", "muted" }, { name ~= "" and name or "[no name]", "text" } }
@@ -219,7 +280,9 @@ local function statusline()
 
     -- Los huecos se calculan a mano: con "%=" el archivo se movería al salir un aviso.
     -- Se centra solo la ruta, para que tampoco lo mueva el gato de modificado.
-    local left_text, left_width = render(left)
+    local left_text, left_width = render({ { "  " .. mode_label, mode } })
+    left_text = "%{%v:lua.filo_edge('" .. mode .. "')%}" .. left_text
+    left_width = left_width + EDGE_WIDTH
     local right_text, right_width = render(right)
     local columns = vim.o.columns
 

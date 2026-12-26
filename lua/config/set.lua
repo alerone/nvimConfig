@@ -66,3 +66,17 @@ vim.opt.isfname:append("@-@")
 
 vim.opt.updatetime = 50
 vim.opt.colorcolumn = "100"
+
+-- Clear the save message from the command line after 2 seconds
+vim.api.nvim_create_autocmd("BufWritePost", {
+  group = vim.api.nvim_create_augroup("ClearSaveMessage", { clear = true }),
+  desc = "Clear the save message after a delay",
+  callback = function()
+    vim.defer_fn(function()
+      -- Don't touch the command line while the user is typing in it
+      if vim.fn.mode() ~= "c" then
+        vim.cmd('echo ""')
+      end
+    end, 2000)
+  end,
+})
