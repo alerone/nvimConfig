@@ -20,6 +20,15 @@ vim.keymap.set("n", "<C-h>", "<C-w><C-h>", { desc = "move to left window" } )
 vim.keymap.set("n", "<C-j>", "<C-w><C-j>", { desc = "move to bottom window" } )
 vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "move to top window" } )
 vim.keymap.set("n", "<C-l>", "<C-w><C-l>", { desc = "move to right window" } )
+
+vim.keymap.set("n", "<C-f>", function()
+  if not vim.env.TMUX then
+    vim.notify("Not inside a tmux session", vim.log.levels.WARN)
+    return
+  end
+  vim.system({ "tmux", "neww", vim.fn.expand("~/.local/bin/tmux-sessionizer") })
+end, { desc = "Open tmux-sessionizer" })
+
 vim.keymap.set("n", "<leader>j", "<cmd>cnext<CR>", { desc = "Go to next in quickfix list" } )
 vim.keymap.set("n", "<leader>k", "<cmd>cprev<CR>", { desc = "Go to previous in quickfix list" } )
 vim.keymap.set("v", "<leader>f", "y/<C-R>\"<CR>", {silent = true, desc = "Search for the selected text in file" } )
